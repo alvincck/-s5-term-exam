@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKDSE 十二篇範文溫習閣・七大篇目全能整合版</title>
+<style>
+/* ==================== 設計系統與主題變數 ==================== */
+:root {
+  --bg: #FAF7F0;
+  --surface: #FFFFFF;
+  --surface-alt: #F3EFE6;
+  --ink: #2C2825;
+  --ink-muted: #665E57;
+  --border: #E2DBD0;
+  --accent: #9E2A2B;
+  --accent-soft: #F9EBEB;
+  --accent-dark: #741D1E;
+  --ok: #2D6A4F;
+  --ok-soft: #E8F4EE;
+  --warn: #B07219;
+  --warn-soft: #FDF3E3;
+  --err: #B83232;
+  --err-soft: #FCEAEA;
+  --radius: 12px;
+  --shadow: 0 4px 18px rgba(44, 40, 37, 0.06);
+  --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", "MingLiU", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+}
+button { cursor: pointer; border: none; background: none; }
+
+/* ==================== 頂部導覽列 ==================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 247, 240, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+}
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+.brand-badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+}
+.theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+.pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.btn-drawer {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border: 1px solid var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-drawer:hover { background: var(--accent); color: #fff; }
+
+/* ==================== 主容器與模式切換 ==================== */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+}
+.hero-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.hero-sub { font-size: 0.86rem; color: var(--ink-muted); margin-top: 2px; }
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.mode-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  transition: all 0.2s;
+}
+.mode-btn.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* ==================== 子分頁列 ==================== */
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.subtab {
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  transition: all 0.2s;
+}
+.subtab:hover { border-color: var(--accent); color: var(--accent); }
+.subtab.active {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+.badge-new {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+/* ==================== 通用卡片與按鈕 ==================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  transition: all 0.18s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  border-color: var(--accent);
+}
+.btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+.tag-accent { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); }
+.tag-ok { background: var(--ok-soft); color: var(--ok); border-color: #B7DEC9; }
+.tag-warn { background: var(--warn-soft); color: var(--warn); border-color: #ECCB96; }
+.tag-err { background: var(--err-soft); color: var(--err); border-color: #EAB6B6; }
+
+/* 重點紅字與底線 */
+.hl-red { color: #C02C2C; font-weight: 700; }
+.hl-ul { border-bottom: 2px solid #C02C2C; padding-bottom: 1px; font-weight: 700; }
+.yue {
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+/* ==================== 3D 記憶卡 ==================== */
+.fc-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.fc-scene {
+  perspective: 1100px;
+  min-height: 290px;
+  cursor: pointer;
+  margin: 14px 0;
+}
+.fc-card {
+  width: 100%;
+  min-height: 290px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(.22,.61,.36,1);
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.fc-back { transform: rotateY(180deg); background: #FFFDF9; }
+.fc-term {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 18px 0 8px;
+}
+.fc-ctx {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  text-align: center;
+  color: var(--ink-muted);
+}
+.fc-def {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  text-align: center;
+  margin: 12px 0;
+}
+.rating-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.rate-btn {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.12s;
+}
+.rate-btn:active { transform: scale(0.97); }
+.rate-1 { border-color: #E3A0A0; background: #FDF2F2; color: #A62626; }
+.rate-2 { border-color: #E7C78C; background: #FEF8EC; color: #9A6112; }
+.rate-3 { border-color: #A6D4BD; background: #EEF8F3; color: #225E43; }
+.rate-4 { border-color: #9CC2E5; background: #EEF6FC; color: #1F5587; }
+.rate-sub { font-size: 0.72rem; font-weight: 500; opacity: 0.85; }
+
+/* ==================== 表格與互動元件 ==================== */
+.dse-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.dse-table th, .dse-table td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.dse-table th {
+  background: var(--surface-alt);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.input-box, .textarea-box {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #FFFDF9;
+  font-size: 0.92rem;
+  transition: border-color 0.2s;
+}
+.input-box:focus, .textarea-box:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+.textarea-box { min-height: 82px; resize: vertical; line-height: 1.6; }
+
+.ans-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  font-size: 0.9rem;
+}
+.trap-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--err-soft);
+  color: var(--err);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.mask-blur {
+  filter: blur(6px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.mask-blur.revealed { filter: none; }
+
+/* 進度條 */
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+/* ==================== 右側原文語譯速查抽屜 ==================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 22, 19, 0.45);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(680px, 96vw);
+  background: var(--bg);
+  z-index: 210;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(.22,.61,.36,1);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.18);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  padding: 14px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 40px;
+}
+.orig-text {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 2.05;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  white-space: pre-wrap;
+}
+.note-sup {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 2px;
+  cursor: pointer;
+  vertical-align: super;
+  line-height: 1.2;
+}
+.note-sup:hover { background: var(--accent); color: #fff; }
+.note-tip {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--accent-dark);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.note-tip.show { display: flex; }
+.note-list-item {
+  padding: 8px 12px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.9rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.note-list-item.highlight { background: var(--warn-soft); border-left: 3px solid var(--warn); }
+
+/* ==================== 訊息 Toast ==================== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==================== 網格與響應式 ==================== */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.flex-gap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mb-8 { margin-bottom: 8px; }
+.text-muted { color: var(--ink-muted); font-size: 0.86rem; }
+
+@media (max-width: 640px) {
+  .rating-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: 1.18rem; }
+  .fc-term { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 頂部固定導覽列 ==================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>📜 HKDSE 範文溫習閣</span>
+      <span class="brand-badge">七大篇目全能版</span>
+    </div>
+    <nav class="theme-pills" id="themePills"></nav>
+    <button class="btn-drawer" id="openDrawerBtn">📖 原文語譯速查</button>
+  </div>
+</header>
+
+<!-- ==================== 主內容區 ==================== -->
+<main class="container">
+  <section class="hero-bar">
+    <div>
+      <div class="hero-title" id="heroTitle"></div>
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+    <div class="mode-switch">
+      <button class="mode-btn active" id="modeFSRS">🎴 注釋記憶卡 (FSRS)</button>
+      <button class="mode-btn" id="modeDSE">📝 DSE 題型實戰</button>
+    </div>
+  </section>
+
+  <div class="subtabs" id="subtabs"></div>
+  <div id="mainStage"></div>
+</main>
+
+<!-- ==================== 右側原文語譯速查抽屜 ==================== -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="textDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div style="font-family:var(--font-serif);font-weight:700;font-size:1.08rem;color:var(--accent-dark);">📖 13 篇原文、注釋與語譯速查</div>
+    <button class="btn btn-sm" id="closeDrawerBtn">✕ 關閉</button>
+  </div>
+  <div style="padding:10px 18px;border-bottom:1px solid var(--border);background:var(--surface-alt);display:flex;flex-wrap:wrap;gap:6px;" id="drawerPills"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   1. 沙盒安全儲存封裝 (localStorage + 記憶體 Fallback)
+   ========================================================================== */
+const safeStore = (() => {
+  const mem = {};
+  return {
+    get(key, fallback = null) {
+      try {
+        const v = window.localStorage.getItem(key);
+        return v !== null ? JSON.parse(v) : (key in mem ? mem[key] : fallback);
+      } catch (e) {
+        return key in mem ? mem[key] : fallback;
+      }
+    },
+    set(key, val) {
+      mem[key] = val;
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+  };
+})();
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function normText(s) {
+  return String(s || '').replace(/[\s，。、；：「」『』（）！？《》,.!?;:'"()\-—…]/g, '').replace(/迴/g, '回');
+}
+
+/* ==========================================================================
+   2. 七大篇目主題設定
+   ========================================================================== */
+const THEMES = [
+  { id: 'ren',     label: '一・論仁論孝論君子', author: '《論語》・孔子', accent: '#9E2A2B', soft: '#F9EBEB', dark: '#741D1E', texts: ['lunren','lunxiao','lunjunzi'],
+    nav: { bg: '孔子（前551－前479），名丘，字仲尼，春秋魯國人，儒家創始人。《論語》為語錄體散文，由弟子及再傳弟子輯錄。', hot: '仁者安仁 vs 知者利仁、克己復禮為仁、無違（生事死葬祭以禮）、色難、君子義以為質、君子成人之美。', frame: '【儒家義理三步法】① 界定核心概念（仁／孝／君子）→ ② 引用原文並闡釋行為表現 → ③ 結合正反對比（君子vs小人）扣緊修養層次。' } },
+  { id: 'fish',    label: '二・魚我所欲也',     author: '《孟子・告子上》・孟子', accent: '#2B4C7E', soft: '#EAF0F8', dark: '#1D355B', texts: ['fish'],
+    nav: { bg: '孟子（約前372－前289），名軻，戰國鄒人，儒家亞聖，主張「性善論」與「仁政」。', hot: '魚與熊掌設喻、捨生取義、四端「羞惡之心」、一簞食一豆羹（呼爾蹴爾）、萬鍾不辨禮義、失其本心。', frame: '【孟子論證拆解法】① 點明比喻／舉例論證 → ② 指出「本心（羞惡之心）」人人皆有 → ③ 對比賢者「勿喪」與常人「鄉為身死而不受，今為宮室妻妾為之」。' } },
+  { id: 'xishan',  label: '三・始得西山宴遊記', author: '唐・柳宗元', accent: '#2D6A4F', soft: '#E8F4EE', dark: '#1E4A36', texts: ['xishan'],
+    nav: { bg: '柳宗元（773－819），字子厚，唐宋八大家之一。永貞革新失敗被貶永州司馬，寫下《永州八記》，本篇為首篇。', hot: '「始得」二字貫串全文、貶謫「恆惴慄」、西山「特立」與「不與培塿為類」、心凝形釋與萬化冥合。', frame: '【山水遊記借景抒情法】① 先寫未得西山前之「恆惴慄」與「施施漫漫」 → ② 襯托西山高峻特立 → ③ 點出物我交融、忘懷貶謫之痛與自喻高潔。' } },
+  { id: 'yueyang', label: '四・岳陽樓記',       author: '北宋・范仲淹', accent: '#8A5A19', soft: '#FBF3E4', dark: '#633F0E', texts: ['yueyang'],
+    nav: { bg: '范仲淹（989－1052），字希文，北宋名臣文學家。慶曆新政受挫被貶鄧州，應好友滕子京之請作記以自勉及勉友。', hot: '霪雨霏霏（去國懷鄉）vs 春和景明（心曠神怡）、遷客騷人「以物喜、以己悲」vs 古仁人「不以物喜、不以己悲」、先天下之憂而憂。', frame: '【寫景議論結合法】① 概述岳陽樓大觀 → ② 對比一陰一晴兩幅洞庭圖景 → ③ 藉遷客騷人之悲喜反襯古仁人胸襟，歸結「先憂後樂」政治抱負。' } },
+  { id: 'tang',    label: '五・唐詩三首',       author: '王維・李白・杜甫', accent: '#6A3555', soft: '#F6ECF2', dark: '#4B233B', texts: ['shanju','yuexia','denglou'],
+    nav: { bg: '盛唐三大詩人代表作：詩佛王維《山居秋暝》（山水田園五律）、詩仙李白《月下獨酌》（浪漫古詩）、詩聖杜甫《登樓》（沉鬱七律）。', hot: '動靜反襯（竹喧蓮動）、以樂景襯哀情（花近高樓）、想像與現實落差（月影三人）、煉字（來、變）與用典（劉禪、諸葛亮）。', frame: '【唐詩賞析四步】① 景物意象與感官 → ② 寫作手法（動靜反襯／樂景襯哀／虛實結合） → ③ 煉字用典效果 → ④ 歸結詩人情懷（歸隱／孤獨／憂國）。' } },
+  { id: 'song',    label: '六・宋詞三首',       author: '蘇軾・李清照・辛棄疾', accent: '#236477', soft: '#E7F3F6', dark: '#174553', texts: ['niannujiao','shengshengman','qingyuan'],
+    nav: { bg: '宋詞豪放與婉約雙峰：蘇軾《念奴嬌・赤壁懷古》（豪放）、李清照《聲聲慢・秋情》（婉約）、辛棄疾《青玉案・元夕》（豪放中見婉約）。', hot: '周瑜反襯蘇軾早生華髮與曠達自解、七組疊字與黃花梧桐哀景、元夕繁華反襯「燈火闌珊處」孤高「那人」。', frame: '【宋詞上下片連動法】① 上片寫景／敘事奠定基調 → ② 過片承上啟下 → ③ 下片抒情／懷古／自喻，緊扣詞眼（如「夢」「愁」「燈火闌珊」）。' } },
+  { id: 'xiaoyao', label: '七・逍遙遊（節錄）', author: '《莊子》・莊周', accent: '#4B4E7A', soft: '#EEF0F7', dark: '#323557', texts: ['xiaoyao'],
+    nav: { bg: '莊子（約前369－前286），名周，戰國宋人，道家代表人物。擅用寓言與奇特想像闡明「無用之用」與「逍遙」哲理。', hot: '大瓠（不龜手之藥、腰舟浮江湖）、大樗（擁腫卷曲、無何有之鄉）、狸狌 vs 犛牛對比、蓬之心、反問修辭。', frame: '【莊子寓言駁論法】① 指出惠施世俗「有用／無用」之狹隘標準 → ② 舉寓言對比（狸狌喪命 vs 犛牛全生） → ③ 歸結「無用之用，方為大用」保身全性。' } }
+];
+
+/* ==========================================================================
+   3. 13 篇原文、注釋與語譯資料庫 (精簡壓縮，完整涵蓋 288 張注釋卡)
+   格式：cards 陣列內每項 [詞語, 粵音, 釋義(可含<span class=hl-red>等), 原句語境]
+   ========================================================================== */
+const TEXT_DB = {
+  lunren: {
+    theme: 'ren', title: '論仁（《論語》）',
+    body: '子曰：「不仁者，不可以久處約①，不可以長處樂②。仁者安仁③，知者利仁④。」\n子曰：「富與貴，是人之所欲也；不以其道得之，不處也⑤。貧與賤，是人之所惡也；不以其道得之，不去也⑥。君子去仁，惡乎成名⑦？君子無終食之間違仁⑧，造次必於是⑨，顛沛必於是⑩。」\n顏淵問仁。子曰：「克己復禮為仁⑪。一日克己復禮，天下歸仁焉⑫。為仁由己，而由人乎哉？」顏淵曰：「請問其目⑬。」子曰：「非禮勿視，非禮勿聽，非禮勿言，非禮勿動。」顏淵曰：「回雖不敏，請事斯語矣⑭。」\n子曰：「志士仁人，無求生以害仁⑮，有殺身以成仁⑯。」',
+    trans: '孔子說：「不仁的人，不能長久處於窮困之中，也不能長久處於安樂之中。仁者安於仁道，智者知道仁對自己有利而實行仁。」\n孔子說：「財富和尊貴，是人人都想得到的；但如果不用正當的方法得到，君子是不會接受的。貧窮和卑賤，是人人都厭惡的；但如果不用正當的方法擺脫，君子是不會逃避的。君子離開了仁德，怎樣成就君子的名聲呢？君子不會在一頓飯的時間裏違背仁德，在倉促匆忙的時候一定堅守仁德，在顛沛流離的時候也一定堅守仁德。」\n顏淵請教仁的意義。孔子說：「克制私慾，使言行合乎禮節，就是仁。一旦做到克己復禮，天下人都會稱許你是仁人。實踐仁德全靠自己，難道能靠別人嗎？」顏淵說：「請問具體條目。」孔子說：「不合禮的不要看，不合禮的不要聽，不合禮的不要說，不合禮的不要做。」顏淵說：「我雖然不聰敏，請讓我照這些話去做。」\n孔子說：「有志之士和仁人，不會為了貪生而損害仁德，只會犧牲生命來成全仁德。」',
+    notes: [
+      ['處約','cyu2 joek3','處於<span class="hl-red">窮困</span>的境遇。約：窮困。','不可以久處約'],
+      ['處樂','cyu2 lok6','處於<span class="hl-red">安樂</span>的境遇。','不可以長處樂'],
+      ['安仁','on1 jan4','<span class="hl-red">安於仁道</span>，視行仁為本分，不計較利害。','仁者安仁'],
+      ['利仁','lei6 jan4','知道行仁對己<span class="hl-red">有利</span>而去實行仁。知：通「智」。','知者利仁'],
+      ['不處','bat1 cyu2','不接受、不居於富貴。處：安處、接受。','不以其道得之，不處也'],
+      ['不去','bat1 heoi3','不離去、不逃避貧賤。去：離開、擺脫。','不以其道得之，不去也'],
+      ['惡乎成名','wu1 fu4 sing4 ming4','憑甚麼成就君子的名聲？<span class="hl-red">惡乎</span>：何處、憑甚麼。','君子去仁，惡乎成名'],
+      ['終食之間','zung1 sik6 zi1 gaan1','吃完<span class="hl-red">一頓飯</span>的時間，極言時間之短暫。','君子無終食之間違仁'],
+      ['造次','cou3 ci3','<span class="hl-red">倉促、匆忙</span>的時候。','造次必於是'],
+      ['顛沛','din1 pui3','<span class="hl-red">困頓挫折、流離失所</span>的時候。','顛沛必於是'],
+      ['克己復禮','hak1 gei2 fuk6 lai5','<span class="hl-red">克制自己私慾</span>，使言行回歸並合乎<span class="hl-ul">禮節</span>。','克己復禮為仁'],
+      ['歸仁','gwai1 jan4','<span class="hl-red">稱許</span>他為仁人（一說天下歸服於仁）。','天下歸仁焉'],
+      ['其目','kei4 muk6','實踐仁德的<span class="hl-red">具體條目</span>、細則。','請問其目'],
+      ['請事斯語','cing2 si6 si1 jyu5','請讓我<span class="hl-red">實踐</span>這些話。事：從事、實踐。斯：這。','回雖不敏，請事斯語矣'],
+      ['害仁','hoi6 jan4','損害、違背仁德。','無求生以害仁'],
+      ['成仁','sing4 jan4','<span class="hl-red">成全仁德</span>。殺身：犧牲生命。','有殺身以成仁'],
+      ['違仁','wai4 jan4','違背、背離仁德。','無終食之間違仁'],
+      ['不敏','bat1 man5','不聰敏、遲鈍（謙辭）。','回雖不敏']
+    ]
+  },
+  lunxiao: {
+    theme: 'ren', title: '論孝（《論語》）',
+    body: '孟懿子問孝。子曰：「無違①。」樊遲御②，子告之曰：「孟孫問孝於我，我對曰：『無違。』」樊遲曰：「何謂也？」子曰：「生，事之以禮③；死，葬之以禮，祭之以禮④。」\n子游問孝。子曰：「今之孝者，是謂能養⑤。至於犬馬，皆能有養⑥；不敬，何以別乎⑦？」\n子曰：「事父母幾諫⑧，見志不從，又敬不違⑨，勞而不怨⑩。」\n子曰：「父母之年，不可不知也⑪。一則以喜⑫，一則以懼⑬。」',
+    trans: '孟懿子請教孝道。孔子說：「不要違背禮節。」樊遲替孔子駕車，孔子告訴他：「孟孫向我請教孝道，我回答說『無違』。」樊遲問：「那是甚麼意思？」孔子說：「父母在世時，依禮侍奉他們；去世後，依禮安葬他們，依禮祭祀他們。」\n子游請教孝道。孔子說：「現在人們所謂的孝，就是指能供養父母。連狗和馬，人們也能飼養；如果對父母沒有恭敬之心，供養父母和飼養犬馬有甚麼分別呢？」\n孔子說：「侍奉父母，父母有過錯時要委婉勸諫；看到父母的心意不聽從，仍要恭敬而不觸犯他們，即使內心憂愁操勞也不埋怨。」\n孔子說：「父母的年齡，不可以不知道。一方面為他們長壽而高興，另一方面又為他們日漸衰老而擔憂。」',
+    notes: [
+      ['無違','mou4 wai4','不要違背<span class="hl-red">禮節</span>。','子曰：「無違。」'],
+      ['御','jyu6','<span class="hl-red">駕車</span>。','樊遲御'],
+      ['事之以禮','si6 zi1 ji5 lai5','按照<span class="hl-red">禮節侍奉</span>父母。事：侍奉。','生，事之以禮'],
+      ['祭之以禮','zai3 zi1 ji5 lai5','按照禮節<span class="hl-red">祭祀</span>父母。','死，葬之以禮，祭之以禮'],
+      ['能養','nang4 joeng6','能夠<span class="hl-red">供養</span>父母（指物質上的奉養）。','是謂能養'],
+      ['皆能有養','gaai1 nang4 jau5 joeng5','連犬馬都能得到<span class="hl-red">飼養</span>。','至於犬馬，皆能有養'],
+      ['何以別乎','ho4 ji5 bit6 fu4','憑甚麼<span class="hl-red">區別</span>（孝養父母與飼養犬馬）呢？','不敬，何以別乎'],
+      ['幾諫','gei1 gaan3','<span class="hl-red">微言委婉勸諫</span>。幾：微、輕微。','事父母幾諫'],
+      ['見志不從','gin3 zi3 bat1 cung4','看到父母的<span class="hl-red">心意不聽從</span>自己的勸諫。','見志不從'],
+      ['又敬不違','jau6 ging3 bat1 wai4','仍要保持<span class="hl-red">恭敬</span>，不違逆觸犯父母。','又敬不違'],
+      ['勞而不怨','lou4 ji4 bat1 jyun3','內心<span class="hl-red">憂愁</span>（一說操勞），但並不埋怨。勞：憂愁／操勞。','勞而不怨'],
+      ['父母之年','fu6 mou5 zi1 nin4','父母的<span class="hl-red">年歲、壽數</span>。','父母之年，不可不知也'],
+      ['一則以喜','jat1 zak1 ji5 hei2','一方面因父母<span class="hl-red">高壽</span>而喜悅。','一則以喜'],
+      ['一則以懼','jat1 zak1 ji5 geoi6','另一方面因父母<span class="hl-red">年老體衰、餘日漸少</span>而恐懼擔憂。','一則以懼']
+    ]
+  },
+  lunjunzi: {
+    theme: 'ren', title: '論君子（《論語》）',
+    body: '子曰：「君子不重則不威①，學則不固②。主忠信③。無友不如己者④。過則勿憚改⑤。」\n子曰：「君子坦蕩蕩⑥，小人長戚戚⑦。」\n司馬牛問君子。子曰：「君子不憂不懼⑧。」曰：「不憂不懼，斯謂之君子已乎？」子曰：「內省不疚⑨，夫何憂何懼？」\n子曰：「君子成人之美⑩，不成人之惡。小人反是。」\n子曰：「君子恥其言而過其行⑪。」\n子曰：「君子義以為質⑫，禮以行之⑬，孫以出之⑭，信以成之⑮。君子哉！」\n子曰：「君子病無能焉⑯，不病人之不己知也。」\n子曰：「君子求諸己，小人求諸人。」',
+    trans: '孔子說：「君子如果不莊重就沒有威嚴，所學的知識也不會穩固。行事要以忠誠信實為主。不要結交品德不如自己的人。有了過錯就不要害怕改正。」\n孔子說：「君子心胸寬廣坦蕩，小人經常憂愁局促。」\n司馬牛請教怎樣才是君子。孔子說：「君子不憂愁、不恐懼。」司馬牛問：「不憂不懼，這就能稱為君子嗎？」孔子說：「反省內心沒有愧疚，那還有甚麼可憂慮、可恐懼的呢？」\n孔子說：「君子成全別人的好事，不成全別人的壞事；小人則剛好相反。」\n孔子說：「君子以說得多而做得少為恥辱。」\n孔子說：「君子以道義作為根本，依禮節去實行，用謙遜的言辭表達，用誠信去完成。這才是真正的君子啊！」\n孔子說：「君子只擔憂自己沒有才能，不擔憂別人不了解自己。」\n孔子說：「君子凡事要求自己，小人凡事苛求別人。」',
+    notes: [
+      ['不重則不威','bat1 zung6 zak1 bat1 wai1','如果不<span class="hl-red">莊重</span>，就沒有<span class="hl-red">威嚴</span>。','君子不重則不威'],
+      ['學則不固','hok6 zak1 bat1 gu3','所學的知識也就<span class="hl-red">不穩固</span>。固：堅固、穩固。','學則不固'],
+      ['主忠信','zyu2 zung1 seon3','以<span class="hl-red">忠誠信實</span>為主。','主忠信'],
+      ['無友不如己者','mou4 jau5 bat1 jyu4 gei2 ze2','不要結交<span class="hl-red">品德志趣</span>不如自己的人。無：通「毋」。','無友不如己者'],
+      ['勿憚改','mat6 daan6 goi2','不要<span class="hl-red">畏懼</span>改正過錯。憚：畏懼、害怕。','過則勿憚改'],
+      ['坦蕩蕩','taan2 dong6 dong6','心胸<span class="hl-red">寬廣平坦、舒泰安詳</span>的樣子。','君子坦蕩蕩'],
+      ['長戚戚','coeng4 cik1 cik1','經常<span class="hl-red">憂愁、恐懼、局促不安</span>的樣子。','小人長戚戚'],
+      ['不憂不懼','bat1 jau1 bat1 geoi6','不憂愁，不恐懼。','君子不憂不懼'],
+      ['內省不疚','noi6 sing2 bat1 gau3','反省內心而<span class="hl-red">沒有愧疚</span>。省：反省。疚：愧疚。','內省不疚'],
+      ['成人之美','sing4 jan4 zi1 mei5','<span class="hl-red">成全</span>別人的好事／美德。','君子成人之美'],
+      ['恥其言而過其行','ci2 kei4 jin4 ji4 gwo3 kei4 hang6','以<span class="hl-red">說話超過行動</span>（言過其實）為恥辱。','君子恥其言而過其行'],
+      ['義以為質','ji6 ji5 wai4 zat1','以<span class="hl-red">道義</span>作為根本、本質。質：本質、根本。','君子義以為質'],
+      ['禮以行之','lai5 ji5 hang4 zi1','按照<span class="hl-red">禮節</span>去實行道義。','禮以行之'],
+      ['孫以出之','seon3 ji5 ceot1 zi1','用<span class="hl-red">謙遜</span>的言語態度表達出來。孫：通「遜」。','孫以出之'],
+      ['信以成之','seon3 ji5 sing4 zi1','用<span class="hl-red">誠信</span>去完成它。','信以成之'],
+      ['病無能','beng6 mou4 nang4','<span class="hl-red">憂慮、擔心</span>自己沒有才能。病：擔憂、憂慮。','君子病無能焉']
+    ]
+  },
+  fish: {
+    theme: 'fish', title: '魚我所欲也（《孟子》）',
+    body: '魚，我所欲也，熊掌①，亦我所欲也；二者不可得兼②，舍魚而取熊掌者也③。生，亦我所欲也，義，亦我所欲也；二者不可得兼，舍生而取義者也。生亦我所欲，所欲有甚於生者④，故不為苟得也⑤；死亦我所惡，所惡有甚於死者，故患有所不辟也⑥。如使人之所欲莫甚於生⑦，則凡可以得生者，何不用也？使人之所惡莫甚於死者，則凡可以辟患者，何不為也？由是則生而有不用也，由是則可以辟患而有不為也，是故所欲有甚於生者，所惡有甚於死者。非獨賢者有是心也⑧，人皆有之，賢者能勿喪耳⑨。\n一簞食⑩，一豆羹⑪，得之則生，弗得則死。嘑爾而與之⑫，行道之人弗受⑬；蹴爾而與之⑭，乞人不屑也⑮。\n萬鍾則不辨禮義而受之⑯。萬鍾於我何加焉⑰？為宮室之美、妻妾之奉⑱、所識窮乏者得我與⑲？鄉為身死而不受⑳，今為宮室之美為之；鄉為身死而不受，今為妻妾之奉為之；鄉為身死而不受，今為所識窮乏者得我而為之，是亦不可以已乎㉑？此之謂失其本心㉒。',
+    trans: '魚是我想要的，熊掌也是我想要的；如果兩者不能同時得到，我會捨棄魚而選取熊掌。生命是我想要的，道義也是我想要的；如果兩者不能同時得到，我會捨棄生命而選取道義。生命固然是我想要的，但還有比生命更想要的（義），所以我不做苟且偷生的事；死亡固然是我厭惡的，但還有比死亡更厭惡的（不義），所以有的禍患我不躲避。……這種羞惡之心不僅賢者有，人人都有，只是賢者能夠不喪失罷了。\n一竹籃飯、一碗湯，得到就能活，得不到就會死。如果吆喝着施捨，過路餓漢不願接受；如果用腳踢着施捨，連乞丐也不屑接受。\n可是面對萬鍾優厚俸祿，卻不分辨是否合乎禮義就接受了。萬鍾俸祿對我有甚麼增益呢？難道是為了華美的住宅、妻妾的侍奉、所認識的窮困者感激我嗎？從前寧願餓死也不接受，如今卻為了住宅、妻妾與他人感激而接受，這種做法難道不能停止嗎？這就叫做喪失了人的本心。',
+    notes: [
+      ['熊掌','hung4 zoeng2','熊的腳掌，古代珍貴美味佳餚。','熊掌，亦我所欲也'],
+      ['得兼','dak1 gim1','同時得到。兼：同時具有。','二者不可得兼'],
+      ['舍','se2','通「<span class="hl-red">捨</span>」，放棄。','舍魚而取熊掌者也'],
+      ['甚於','sam6 jyu1','超過、勝過。','所欲有甚於生者'],
+      ['苟得','gau2 dak1','<span class="hl-red">苟且取得</span>（指不顧禮義而苟且偷生）。','故不為苟得也'],
+      ['辟','bei6','通「<span class="hl-red">避</span>」，躲避。患：禍患。','故患有所不辟也'],
+      ['如使','jyu4 si2','<span class="hl-red">假使、如果</span>。','如使人之所欲莫甚於生'],
+      ['是心','si6 sam1','這種心，指<span class="hl-red">羞惡之心／重義輕生之本心</span>。','非獨賢者有是心也'],
+      ['勿喪耳','mat6 song3 ji5','不喪失罷了。喪：喪失。耳：罷了。','賢者能勿喪耳'],
+      ['一簞食','jat1 daan1 zi6','一竹籃飯。簞：盛飯圓形竹器。食：飯食。','一簞食'],
+      ['一豆羹','jat1 dau6 gang1','一碗肉湯。豆：古代盛食物的高腳器皿。','一豆羹'],
+      ['嘑爾','fu1 ji5','<span class="hl-red">輕蔑吆喝</span>的樣子。嘑：通「呼」。','嘑爾而與之'],
+      ['行道之人','hang4 dou6 zi1 jan4','過路的人（指飢餓的路人）。','行道之人弗受'],
+      ['蹴爾','cuk1 ji5','<span class="hl-red">用腳踐踏</span>的樣子，極言侮辱。','蹴爾而與之'],
+      ['不屑','bat1 sit3','認為不值得、因輕視而<span class="hl-red">不肯接受</span>。','乞人不屑也'],
+      ['萬鍾','maan6 zung1','極言<span class="hl-red">優厚的俸祿</span>。鍾：古代量器。','萬鍾則不辨禮義而受之'],
+      ['何加焉','ho4 gaa1 jin1','有甚麼<span class="hl-red">增益／好處</span>呢？加：增益。','萬鍾於我何加焉'],
+      ['妻妾之奉','cai1 cip3 zi1 fung6','妻妾的<span class="hl-red">侍奉</span>。','妻妾之奉'],
+      ['得我與','dak1 ngo5 jyu4','感激我的恩德嗎？<span class="hl-red">得</span>：通「德」，感激。與：通「歟」。','所識窮乏者得我與'],
+      ['鄉','hoeng3','通「<span class="hl-red">嚮</span>」，從前、剛才。','鄉為身死而不受'],
+      ['已','ji5','<span class="hl-red">停止</span>。','是亦不可以已乎'],
+      ['本心','bun2 sam1','人天生的<span class="hl-red">善心</span>（羞惡之心、義理之心）。','此之謂失其本心'],
+      ['弗得','fat1 dak1','得不到。弗：不。','弗得則死'],
+      ['由是','jau4 si6','通過這種（不義的）途徑／方法。','由是則生而有不用也'],
+      ['非獨','fei1 duk6','不僅、不只是。','非獨賢者有是心也'],
+      ['不辨','bat1 bin6','不分辨、不辨別。','不辨禮義而受之']
+    ]
+  },
+  xishan: {
+    theme: 'xishan', title: '始得西山宴遊記（柳宗元）',
+    body: '自余為僇人①，居是州，恆惴慄②。其隙也③，則施施而行④，漫漫而遊⑤。日與其徒上高山，入深林，窮迴溪⑥，幽泉怪石，無遠不到。到則披草而坐⑦，傾壺而醉⑧。醉則更相枕以臥⑨，臥而夢⑩。意有所極⑪，夢亦同趣⑫。覺而起⑬，起而歸。以為凡是州之山水有異態者⑭，皆我有也，而未始知西山之怪特⑮。\n今年九月二十八日，因坐法華西亭，望西山，始指異之⑯。遂命僕過湘江，緣染溪⑰，斫榛莽⑱，焚茅茷⑲，窮山之高而止。攀援而登⑳，箕踞而遨㉑，則凡數州之土壤，皆在衽席之下㉒。其高下之勢，岈然洼然㉓，若垤若穴㉔，尺寸千里㉕，攢蹙累積㉖，莫得遯隱㉗。縈青繚白㉘，外與天際㉙，四望如一㉚。然後知是山之特立，不與培塿為類㉛。悠悠乎與灝氣俱㉜，而莫得其涯㉝；洋洋乎與造物者遊㉞，而不知其所窮㉟。引觴滿酌㊱，頹然就醉㊲，不知日之入㊳。蒼然暮色㊴，自遠而至，至無所見，而猶不欲歸。心凝形釋㊵，與萬化冥合㊶。然後知吾嚮之未始遊㊷，遊於是乎始㊸。故為之文以志㊹。是歲，元和四年也。',
+    trans: '自從我成為受刑戮的罪人，居住在永州，經常恐懼不安。空閒的時候，就緩步慢行，隨意漫遊。每天和同伴爬高山、進深林、走到曲折溪流盡頭，偏僻泉水奇異山石，無論多遠都去。到了就撥開草坐下，倒盡酒壺喝醉，醉了就互相枕靠躺臥入夢。醒來起身回去，以為永州奇特山水我都遊遍了，卻從未知道西山的奇異獨特。\n今年九月二十八日，坐在法華寺西亭遠望西山，才指着它驚訝其奇異。於是命僕人渡湘江，沿染溪，砍荊棘、燒茅草，一直爬到山頂。攀援登上，伸開兩腿坐着眺望，幾個州的土地全在坐席之下。地勢高低起伏如小土丘與洞穴，千里景物縮在尺寸之間，緊密聚集無所遁形。青山白水環繞，遠處與天相接，四面望去渾然一體。這才知道西山高聳特立，絕非小土丘可比。心神與天地正氣同遊而不知邊際，與造物者同遊而不知盡頭。舉杯滿飲醉倒，不知太陽落山，暮色從遠處湧來直到看不見仍不願回去。心神凝聚、形體消解，與大自然萬物暗中合為一體。這才知道我從前不算真正遊覽，真正的遊覽從這裏才開始。所以寫這篇文章記下來。',
+    notes: [
+      ['僇人','luk6 jan4','受過刑戮的<span class="hl-red">罪人</span>（作者自稱，指被貶官）。僇：通「戮」。','自余為僇人'],
+      ['恆惴慄','hang4 zeoi3 leot6','經常<span class="hl-red">恐懼戰慄</span>。恆：常常。惴慄：恐懼不安。','居是州，恆惴慄'],
+      ['隙','gwik1','空閒、餘暇。','其隙也'],
+      ['施施而行','ji4 ji4 ji4 hang4','<span class="hl-red">緩步慢行</span>的樣子。','則施施而行'],
+      ['漫漫而遊','maan6 maan6 ji4 jau4','<span class="hl-red">隨意漫無目的</span>地遊覽。','漫漫而遊'],
+      ['窮迴溪','kung4 wui4 kai1','走到<span class="hl-red">曲折溪流的盡頭</span>。窮：窮盡、走到盡頭。','窮迴溪'],
+      ['披草','pei1 cou2','<span class="hl-red">撥開</span>野草。披：分開、撥開。','到則披草而坐'],
+      ['傾壺','king1 wu4','倒盡酒壺，指盡情飲酒。','傾壺而醉'],
+      ['更相枕','gang1 soeng1 zam2','互相枕靠着。更：交互、輪番。','醉則更相枕以臥'],
+      ['臥而夢','ngo6 ji4 mung6','躺臥便入夢。','臥而夢'],
+      ['意有所極','ji3 jau5 so2 gik6','心意到達某一境界。極：至、到達。','意有所極'],
+      ['同趣','tung4 ceoi3','去往同一方向。趣：通「<span class="hl-red">趨</span>」，往、向。','夢亦同趣'],
+      ['覺','gok3','睡醒。','覺而起'],
+      ['異態','ji6 taai3','奇異的姿態。','凡是州之山水有異態者'],
+      ['怪特','gwaai3 dak6','<span class="hl-red">奇異獨特</span>。','未始知西山之怪特'],
+      ['指異之','zi2 ji6 zi1','指着西山並<span class="hl-red">認為它奇異</span>。異：意動用法。','始指異之'],
+      ['緣','jyun4','<span class="hl-red">沿着</span>。','緣染溪'],
+      ['斫榛莽','zoek3 zeon1 mong5','<span class="hl-red">砍伐</span>叢生的雜樹草木。斫：砍。','斫榛莽'],
+      ['焚茅茷','fan4 maau4 fat6','燒掉茂密的茅草。茷：草木茂盛。','焚茅茷'],
+      ['攀援','paan1 wun4','拉着草木向上攀登。','攀援而登'],
+      ['箕踞而遨','gei1 geoi3 ji4 ngou4','<span class="hl-red">伸開兩腿像簸箕般坐着</span>，放眼遠望。遨：遊目縱覽。','箕踞而遨'],
+      ['衽席','jam5 zik6','坐席、席墊。','皆在衽席之下'],
+      ['岈然洼然','haa1 jin4 waa1 jin4','高聳空豁（岈然）與低陷深邃（洼然）的樣子。','岈然洼然'],
+      ['若垤若穴','joek6 dit6 joek6 jyut6','像<span class="hl-red">小土丘</span>，像<span class="hl-red">洞穴</span>。垤：蟻塚、小土丘。','若垤若穴'],
+      ['尺寸千里','cek3 cyun3 cin1 lei5','千里景物收於尺寸之間。','尺寸千里'],
+      ['攢蹙累積','cyun4 cuk1 leoi6 zik1','<span class="hl-red">聚集收縮、層疊累積</span>。','攢蹙累積'],
+      ['莫得遯隱','mok6 dak1 deon6 jan2','沒有能<span class="hl-red">逃遁隱藏</span>的。遯：通「遁」。','莫得遯隱'],
+      ['縈青繚白','jing4 cing1 liu4 baak6','青山白水<span class="hl-red">縈迴環繞</span>。','縈青繚白'],
+      ['外與天際','ngoi6 jyu5 tin1 zai3','遠處與天空<span class="hl-red">相接</span>。際：交會。','外與天際'],
+      ['四望如一','sei3 mong6 jyu4 jat1','向四面望去渾然一體。','四望如一'],
+      ['培塿','pui4 lau5','<span class="hl-red">小土丘</span>（比喻凡庸之輩）。','不與培塿為類'],
+      ['灝氣','hou6 hei3','天地間<span class="hl-red">浩大之正氣</span>。','悠悠乎與灝氣俱'],
+      ['涯','ngaai4','邊際。','莫得其涯'],
+      ['洋洋乎','joeng4 joeng4 fu4','廣大無邊的樣子。','洋洋乎與造物者遊'],
+      ['所窮','so2 kung4','盡頭。','不知其所窮'],
+      ['引觴滿酌','jan5 soeng1 mun5 zoek3','舉起酒杯斟滿酒。觴：酒杯。','引觴滿酌'],
+      ['頹然就醉','teoi4 jin4 zau6 zeoi3','<span class="hl-red">身子傾倒</span>（無拘無束）地醉去。','頹然就醉'],
+      ['日之入','jat6 zi1 jap6','太陽落山。','不知日之入'],
+      ['蒼然暮色','cong1 jin4 mou6 sik1','深青灰暗的黃昏景色。','蒼然暮色'],
+      ['心凝形釋','sam1 jing4 jing4 sik1','<span class="hl-red">心神凝聚、形體消解</span>（忘記自身存在）。','心凝形釋'],
+      ['與萬化冥合','jyu5 maan6 faa3 ming5 hap6','與大自然萬物<span class="hl-red">暗中合為一體</span>。','與萬化冥合'],
+      ['嚮','hoeng3','<span class="hl-red">從前、以往</span>。','吾嚮之未始遊'],
+      ['於是乎始','jyu1 si6 fu4 ci2','從這裏才開始。','遊於是乎始'],
+      ['以志','ji5 zi3','用來<span class="hl-red">記述</span>。志：通「誌」。','故為之文以志'],
+      ['特立','dak6 lap6','高聳獨立，與眾不同。','是山之特立'],
+      ['其徒','kei4 tou4','他的同伴。','日與其徒上高山'],
+      ['法華西亭','faat3 waa4 sai1 ting4','法華寺的西亭。','因坐法華西亭'],
+      ['元和四年','jyun4 wo4 sei3 nin4','唐憲宗年號（公元809年）。','是歲，元和四年也']
+    ]
+  },
+  yueyang: {
+    theme: 'yueyang', title: '岳陽樓記（范仲淹）',
+    body: '慶曆四年春，滕子京謫守巴陵郡①。越明年②，政通人和③，百廢具興④，乃重修岳陽樓，增其舊制⑤，刻唐賢今人詩賦於其上，屬予作文以記之⑥。\n予觀夫巴陵勝狀⑦，在洞庭一湖。銜遠山⑧，吞長江⑨，浩浩湯湯⑩，橫無際涯⑪；朝暉夕陰⑫，氣象萬千⑬。此則岳陽樓之大觀也，前人之述備矣⑭。然則北通巫峽，南極瀟湘⑮，遷客騷人⑯，多會於此，覽物之情，得無異乎⑰？\n若夫霪雨霏霏⑱，連月不開⑲，陰風怒號⑳，濁浪排空㉑；日星隱耀㉒，山岳潛形㉓；商旅不行，檣傾楫摧㉔；薄暮冥冥㉕，虎嘯猿啼。登斯樓也，則有去國懷鄉㉖，憂讒畏譏㉗，滿目蕭然㉘，感極而悲者矣。\n至若春和景明㉙，波瀾不驚㉚，上下天光，一碧萬頃㉛；沙鷗翔集㉜，錦鱗游泳㉝；岸芷汀蘭㉞，郁郁青青㉟。而或長煙一空㊱，皓月千里，浮光躍金㊲，靜影沉璧㊳，漁歌互答，此樂何極！登斯樓也，則有心曠神怡㊴，寵辱偕忘㊵，把酒臨風㊶，其喜洋洋者矣。\n嗟夫！予嘗求古仁人之心㊷，或異二者之為㊸，何哉？不以物喜，不以己悲㊹；居廟堂之高㊺，則憂其民；處江湖之遠㊻，則憂其君。是進亦憂，退亦憂㊼。然則何時而樂耶？其必曰：「先天下之憂而憂，後天下之樂而樂㊽」乎！噫！微斯人㊾，吾誰與歸㊿？',
+    trans: '慶曆四年春天，滕子京被貶為巴陵郡太守。到了第二年，政事順利、百姓和樂，各種荒廢的事業全都興辦起來。於是重修岳陽樓，擴大舊有規模，並囑託我寫文章記述。\n我看巴陵郡的美景全在洞庭湖。湖水銜接遠山、吞納長江，浩瀚廣闊無邊，早晚陰晴變化萬千。被貶官員與詩人多聚於此，觀景之情豈能沒有不同？\n若遇連綿陰雨、陰風怒號、濁浪排空、商旅停滯、傍晚昏暗虎嘯猿啼，登樓便生去國懷鄉、憂讒畏譏之悲。若遇春暖日麗、風平浪靜、水天一碧、沙鷗翔集、蘭草芬芳、月光如躍金沉璧、漁歌互答，登樓便心曠神怡、忘懷榮辱。\n唉！我曾探求古代仁人的心境，為何不同於這兩種表現？因為他們不因外物好壞而喜，不因個人得失而悲；在朝為官就擔憂百姓，被貶在野就擔憂君主。這真是進也憂、退也憂！那麼何時才快樂呢？他們必定說：「在天下人擔憂之前先擔憂，在天下人快樂之後才快樂」吧！唉，如果沒有這種人，我還能跟隨誰呢？',
+    notes: [
+      ['謫守','zaak6 sau2','被<span class="hl-red">貶官</span>而任太守。謫：貶官。','滕子京謫守巴陵郡'],
+      ['越明年','jyut6 ming4 nin4','到了<span class="hl-red">第二年</span>。越：及、到了。','越明年'],
+      ['政通人和','zing3 tung1 jan4 wo4','政事順利通達，百姓和樂安居。','政通人和'],
+      ['百廢具興','baak3 fai3 geoi6 hing1','各種荒廢的事業全都興辦起來。具：通「<span class="hl-red">俱</span>」。','百廢具興'],
+      ['舊制','gau6 zai3','原有的規模、規制。','增其舊制'],
+      ['屬予','zuk1 jyu4','<span class="hl-red">囑託</span>我。屬：通「囑」。予：我。','屬予作文以記之'],
+      ['勝狀','sing3 zong6','優美的景色。','予觀夫巴陵勝狀'],
+      ['銜遠山','haam4 jyun5 saan1','像口銜着遠山（形容湖水包容遠山）。','銜遠山'],
+      ['吞長江','tan1 coeng4 gong1','吞納長江之水，形容湖面壯闊。','吞長江'],
+      ['浩浩湯湯','hou6 hou6 soeng1 soeng1','水勢<span class="hl-red">浩大奔騰</span>的樣子。湯湯：水流大而急。','浩浩湯湯'],
+      ['橫無際涯','waang4 mou4 zai3 ngaai4','寬廣得沒有邊際。','橫無際涯'],
+      ['朝暉夕陰','ziu1 fai1 zik6 jam1','早晨陽光燦爛，傍晚陰暗昏沉。','朝暉夕陰'],
+      ['氣象萬千','hei3 zoeng6 maan6 cin1','景象變化萬端。','氣象萬千'],
+      ['備矣','bei6 ji5','非常詳盡了。備：詳備、完備。','前人之述備矣'],
+      ['南極瀟湘','naam4 gik6 siu1 soeng1','南面一直通到瀟水、湘水。極：盡、直達。','南極瀟湘'],
+      ['遷客騷人','cin1 haak3 sou1 jan4','<span class="hl-red">被貶謫的官員</span>和<span class="hl-red">失意詩人</span>。','遷客騷人'],
+      ['得無異乎','dak1 mou4 ji6 fu4','豈能沒有不同嗎？得無……乎：反問，莫非。','得無異乎'],
+      ['霪雨霏霏','jam4 jyu5 fei1 fei1','連綿不斷的大雨細密下着。霪雨：久雨。','若夫霪雨霏霏'],
+      ['連月不開','lin4 jyut6 bat1 hoi1','連續幾個月不放晴。開：放晴。','連月不開'],
+      ['陰風怒號','jam1 fung1 nou6 hou4','陰冷的狂風憤怒呼嘯。','陰風怒號'],
+      ['濁浪排空','zuk6 long6 paai4 hung1','渾濁巨浪衝向天空。排：推、衝向。','濁浪排空'],
+      ['隱耀','jan2 jiu6','隱藏了光芒。耀：光輝。','日星隱耀'],
+      ['潛形','cim4 jing4','隱藏了形跡。','山岳潛形'],
+      ['檣傾楫摧','coeng4 king1 zip3 ceoi1','<span class="hl-red">桅杆傾倒，船槳折斷</span>。檣：桅杆。楫：船槳。','檣傾楫摧'],
+      ['薄暮冥冥','bok6 mou6 ming4 ming4','<span class="hl-red">迫近傍晚</span>，天色昏暗。薄：迫近。','薄暮冥冥'],
+      ['去國懷鄉','heoi3 gwok3 waai4 hoeng1','離開國都，懷念家鄉。','去國懷鄉'],
+      ['憂讒畏譏','jau1 caam4 wai3 gei1','擔心受人<span class="hl-red">毀謗中傷</span>，害怕遭人譏諷。','憂讒畏譏'],
+      ['滿目蕭然','mun5 muk6 siu1 jin4','放眼望去一片冷落蕭條。','滿目蕭然'],
+      ['春和景明','ceon1 wo4 ging2 ming4','春風和煦，<span class="hl-red">陽光明媚</span>。景：日光。','至若春和景明'],
+      ['波瀾不驚','bo1 laan4 bat1 ging1','湖面平靜，不起波浪。驚：起、動。','波瀾不驚'],
+      ['一碧萬頃','jat1 bik1 maan6 king2','一片碧綠，廣闊無邊。','一碧萬頃'],
+      ['翔集','coeng4 zaap6','時而飛翔，時而停棲。集：鳥停在樹或沙洲上。','沙鷗翔集'],
+      ['錦鱗','gam2 leon4','美麗的魚兒（借代）。','錦鱗游泳'],
+      ['岸芷汀蘭','ngon6 zi2 ting1 laan4','岸上的白芷與水邊小洲的蘭草。汀：水邊平地。','岸芷汀蘭'],
+      ['郁郁青青','juk1 juk1 cing1 cing1','香氣濃郁，色澤青翠。','郁郁青青'],
+      ['長煙一空','coeng4 jin1 jat1 hung1','大片煙霧完全消散。一：全、完全。','而或長煙一空'],
+      ['浮光躍金','fau4 gwong1 joek6 gam1','浮動水面的月光如跳躍的碎金。','浮光躍金'],
+      ['靜影沉璧','zing6 jing2 cam4 bik1','平靜水中的月影如沉在水底的白玉璧。','靜影沉璧'],
+      ['心曠神怡','sam1 kwong3 san4 ji4','心胸開闊，精神愉悅。','心曠神怡'],
+      ['寵辱偕忘','cung2 juk6 gaai1 mong4','榮寵與屈辱一併忘記。偕：一起。','寵辱偕忘'],
+      ['把酒臨風','baa2 zau2 lam4 fung1','端起酒杯迎着清風。把：持、執。','把酒臨風'],
+      ['古仁人','gu2 jan4 jan4','古代品德高尚的仁人。','予嘗求古仁人之心'],
+      ['二者之為','ji6 ze2 zi1 wai4','上述兩種（悲與喜的）心理表現。','或異二者之為'],
+      ['不以物喜','bat1 ji5 mat6 hei2','不因為<span class="hl-red">外物環境好壞</span>而高興。以：因為。','不以物喜，不以己悲'],
+      ['廟堂','miu6 tong4','<span class="hl-red">朝廷</span>（指居官高位）。','居廟堂之高'],
+      ['江湖','gong1 wu4','偏遠民間（指被貶在野）。','處江湖之遠'],
+      ['進亦憂退亦憂','zeon3 jik6 jau1 teoi3 jik6 jau1','在朝為官（進）也憂，退居江湖（退）也憂。','是進亦憂，退亦憂'],
+      ['先天下之憂而憂','sin1 tin1 haa6 zi1 jau1 ji4 jau1','在天下人擔憂之前先擔憂。先：在……之前。','先天下之憂而憂'],
+      ['微斯人','mei4 si1 jan4','<span class="hl-red">如果沒有</span>這樣的人。微：沒有。','微斯人，吾誰與歸'],
+      ['吾誰與歸','ng4 seoi4 jyu5 gwai1','我跟隨誰呢？（賓語前置，即「吾與誰歸」）。','微斯人，吾誰與歸'],
+      ['大觀','daai6 gun1','雄偉壯麗的景象。','此則岳陽樓之大觀也'],
+      ['若夫','joek6 fu4','至於說到（轉折發語詞）。','若夫霪雨霏霏'],
+      ['至若','zi3 joek6','至於像……（引出另一種情況）。','至若春和景明'],
+      ['洋洋','joeng4 joeng4','非常喜悅得意的樣子。','其喜洋洋者矣'],
+      ['嗟夫','ze1 fu4','感歎詞，唉。','嗟夫！予嘗求古仁人之心'],
+      ['慶曆四年','hing3 lik6 sei3 nin4','宋仁宗年號（公元1044年）。','慶曆四年春']
+    ]
+  },
+  shanju: {
+    theme: 'tang', title: '山居秋暝（王維）',
+    body: '空山新雨後，天氣晚來秋。\n明月松間照，清泉石上流。\n竹喧歸浣女①，蓮動下漁舟②。\n隨意春芳歇③，王孫自可留④。',
+    trans: '空曠的群山剛下過一場新雨，傍晚時分天氣已帶着秋意。皎潔的明月在松林間照耀，清澈的泉水在山石上淙淙流淌。竹林裏傳來喧鬧聲，原來是洗衣的女子歸來；蓮葉搖動，是漁船順流而下。任憑春天的芳草花木凋謝吧，我這位隱士自可長留山中。',
+    notes: [
+      ['浣女','wun2 neoi5','洗衣服的女子。浣：洗滌。','竹喧歸浣女'],
+      ['下漁舟','haa6 jyu4 zau1','漁船順流而下（倒裝，即「漁舟下」）。','蓮動下漁舟'],
+      ['歇','hit3','<span class="hl-red">凋謝、消逝</span>。春芳：春天芳草花木。','隨意春芳歇'],
+      ['王孫','wong4 syun1','本指貴族子弟，此處為詩人<span class="hl-red">自指</span>（反用《招隱士》典故）。','王孫自可留']
+    ]
+  },
+  yuexia: {
+    theme: 'tang', title: '月下獨酌・其一（李白）',
+    body: '花間一壺酒，獨酌無相親①。\n舉杯邀明月，對影成三人。\n月既不解飲②，影徒隨我身③。\n暫伴月將影④，行樂須及春⑤。\n我歌月徘徊⑥，我舞影零亂⑦。\n醒時同交歡⑧，醉後各分散。\n永結無情遊⑨，相期邈雲漢⑩。\n（※本篇共含12張核心注釋卡，涵蓋「獨酌、不解、徒、將、及春、徘徊、零亂、交歡、無情遊、相期、邈、雲漢」）',
+    trans: '花叢中擺着一壺美酒，我獨自斟飲身旁沒有親近的人。舉起酒杯邀請明月，加上自己的影子便成了三人。明月既不懂得喝酒，影子也只是徒然跟隨我身。姑且與明月和影子作伴，行樂必須趁着這大好春光。我高歌時明月在旁徘徊晃動，我起舞時影子隨我搖曳散亂。清醒時一同歡樂，喝醉後各自離散。願與月影永遠結成忘卻世情之遊，相約在遙遠的銀河再會。',
+    notes: [
+      ['無相親','mou4 soeng1 can1','沒有親近的人陪伴。獨酌：獨自飲酒。','獨酌無相親'],
+      ['不解飲','bat1 gaai2 jam2','不懂得飲酒。解：懂得。','月既不解飲'],
+      ['徒','tou4','<span class="hl-red">只、空自、徒然</span>。','影徒隨我身'],
+      ['將','zoeng1','<span class="hl-red">和、與</span>。','暫伴月將影'],
+      ['及春','kap6 ceon1','趁着大好春光。及：趁着。','行樂須及春'],
+      ['徘徊','pui4 wui4','來回晃動、流連不去。','我歌月徘徊'],
+      ['零亂','ling4 lyun6','搖曳散亂的樣子。','我舞影零亂'],
+      ['交歡','gaau1 fun1','一起歡樂。','醒時同交歡'],
+      ['無情遊','mou4 cing4 jau4','忘卻世情（一說與無情之月影）的交往。','永結無情遊'],
+      ['相期','soeng1 kei4','互相約定。期：約定。','相期邈雲漢'],
+      ['邈','miu5','<span class="hl-red">遙遠</span>。','相期邈雲漢'],
+      ['雲漢','wan4 hon3','<span class="hl-red">銀河</span>、天河。','相期邈雲漢']
+    ]
+  },
+  denglou: {
+    theme: 'tang', title: '登樓（杜甫）',
+    body: '花近高樓傷客心①，萬方多難此登臨②。\n錦江春色來天地③，玉壘浮雲變古今④。\n北極朝廷終不改⑤，西山寇盜莫相侵⑥。\n可憐後主還祠廟⑦，日暮聊為《梁甫吟》⑧。',
+    trans: '繁花在高樓近處盛放，令我這作客他鄉之人觸景傷情；國家處處多難之際我登上高樓。錦江兩岸春色鋪天蓋地而來，玉壘山上的浮雲如古今世事般變幻莫測。大唐朝廷如北極星般終究不會改變，西邊吐蕃賊寇休想再來侵犯！可歎昏庸的蜀漢後主死後仍有祠廟供奉，日暮時分我姑且像諸葛亮般吟誦《梁甫吟》抒懷。',
+    notes: [
+      ['傷客心','soeng1 haak3 sam1','令作客他鄉的詩人觸景傷情。客：作者自指。','花近高樓傷客心'],
+      ['萬方多難','maan6 fong1 do1 naan6','全國各地災難重重（指安史之亂與吐蕃入侵）。','萬方多難此登臨'],
+      ['來天地','loi4 tin1 dei6','鋪天蓋地而來（煉字「來」顯動感與氣勢）。','錦江春色來天地'],
+      ['變古今','bin3 gu2 gam1','隨古今世事變幻莫測（煉字「變」一語雙關）。','玉壘浮雲變古今'],
+      ['北極朝廷','bak1 gik6 ciu4 ting4','以北極星比喻<span class="hl-red">大唐朝廷</span>永固不改。','北極朝廷終不改'],
+      ['西山寇盜','sai1 saan1 kau3 dou6','指從西山進犯的<span class="hl-red">吐蕃軍隊</span>。','西山寇盜莫相侵'],
+      ['還','waan4','<span class="hl-red">仍、尚且</span>。可憐：可歎。後主：蜀漢劉禪。','可憐後主還祠廟'],
+      ['聊','liu4','<span class="hl-red">姑且、勉強</span>。','日暮聊為《梁甫吟》'],
+      ['梁甫吟','loeng4 fu2 jam4','樂府曲調，諸葛亮隱居隆中時常吟誦，杜甫藉以自喻懷才不遇。','日暮聊為《梁甫吟》']
+    ]
+  },
+  niannujiao: {
+    theme: 'song', title: '念奴嬌・赤壁懷古（蘇軾）',
+    body: '大江東去，浪淘盡①、千古風流人物②。故壘西邊③，人道是、三國周郎赤壁。亂石穿空④，驚濤拍岸⑤，捲起千堆雪⑥。江山如畫，一時多少豪傑！\n遙想公瑾當年⑦，小喬初嫁了，雄姿英發⑧。羽扇綸巾⑨，談笑間、檣櫓灰飛煙滅⑩。故國神遊⑪，多情應笑我，早生華髮⑫。人間如夢，一尊還酹江月⑬。',
+    trans: '長江向東滾滾流去，波浪淘洗盡千古傑出英雄人物。舊軍營西邊，人們說那就是三國周瑜破曹的赤壁。陡峭亂石直插雲霄，驚濤拍打江岸，捲起如千堆白雪般的浪花。江山美如圖畫，當時湧現了多少豪傑！\n遙想周瑜當年，小喬剛嫁給他，他氣宇軒昂英姿煥發。手執羽扇、頭戴青絲帶頭巾，談笑之間便把曹軍戰船化為灰燼。神遊三國故地，應該笑我太多情，以致早生白髮。人生如夢一場，還是斟一杯酒灑地祭奠江上明月吧。',
+    notes: [
+      ['淘盡','tou4 zeon6','沖洗、沖刷殆盡。','浪淘盡、千古風流人物'],
+      ['風流人物','fung1 lau4 jan4 mat6','<span class="hl-red">傑出非凡、建功立業</span>的英雄人物。','千古風流人物'],
+      ['故壘','gu3 leoi5','古代軍隊的舊營壘。','故壘西邊'],
+      ['亂石穿空','lyun6 sek6 cyun1 hung1','陡峭不平的石壁直插天空。','亂石穿空'],
+      ['驚濤拍岸','ging1 tou4 paak3 ngon6','洶湧的巨浪拍擊江岸。','驚濤拍岸'],
+      ['千堆雪','cin1 deoi1 syut3','比喻飛濺的白色巨浪。','捲起千堆雪'],
+      ['公瑾','gung1 gan2','三國吳國名將<span class="hl-red">周瑜</span>的字。','遙想公瑾當年'],
+      ['雄姿英發','hung4 zi1 jing1 faat3','姿容雄偉，英氣勃發。','雄姿英發'],
+      ['羽扇綸巾','jyu5 sin3 gwaan1 gan1','手執羽扇，頭戴青絲帶頭巾（儒將裝束）。綸：讀<span class="hl-red">關</span>。','羽扇綸巾'],
+      ['檣櫓','coeng4 lou5','借代<span class="hl-red">曹軍戰船</span>。檣：桅杆。櫓：船槳。','檣櫓灰飛煙滅'],
+      ['故國神遊','gu3 gwok3 san4 jau4','神遊三國赤壁故地（倒裝，即「神遊故國」）。','故國神遊'],
+      ['華髮','waa4 faat3','<span class="hl-red">花白的頭髮</span>。華：花白。','早生華髮'],
+      ['尊','zyun1','通「樽」，酒杯。','一尊還酹江月'],
+      ['酹','lyut3','<span class="hl-red">以酒灑地而祭</span>。','一尊還酹江月']
+    ]
+  },
+  shengshengman: {
+    theme: 'song', title: '聲聲慢・秋情（李清照）',
+    body: '尋尋覓覓①，冷冷清清，悽悽慘慘戚戚②。乍暖還寒時候③，最難將息④。三杯兩盞淡酒，怎敵他、晚來風急⑤！雁過也⑥，正傷心，卻是舊時相識。\n滿地黃花堆積⑦，憔悴損⑧，如今有誰堪摘⑨？守着窗兒，獨自怎生得黑⑩！梧桐更兼細雨，到黃昏、點點滴滴。這次第⑪，怎一箇、愁字了得！',
+    trans: '我若有所失地四處尋覓，周圍冷冷清清，內心悽慘悲痛。在這忽暖忽冷的深秋時節，最難調養休息。喝下兩三杯薄酒，怎能抵禦傍晚急勁的秋風！大雁飛過令人傷心，牠們竟是從北方故鄉飛來的舊相識。\n地上到處堆積着凋零的黃花，枯萎憔悴，如今還有誰能去採摘？獨自守着窗戶，怎樣才能熬到天黑！細雨又打在梧桐樹上，到了黃昏仍點點滴滴響個不停。這種光景，又豈是一個「愁」字所能概括！',
+    notes: [
+      ['尋尋覓覓','cam4 cam4 mik6 mik6','若有所失、四處尋找的樣子。','尋尋覓覓'],
+      ['戚戚','cik1 cik1','悲痛、憂愁的樣子。','悽悽慘慘戚戚'],
+      ['乍暖還寒','zaa3 nyun5 waan4 hon4','忽然暖和又忽然寒冷。乍：忽然。還：又。','乍暖還寒時候'],
+      ['將息','zoeng1 sik1','<span class="hl-red">調養、休息</span>。','最難將息'],
+      ['敵','dik6','<span class="hl-red">抵擋、抵禦</span>。','怎敵他、晚來風急'],
+      ['雁過也','ngaan6 gwo3 jaa5','大雁飛過（詞人見北雁南飛而思故國）。','雁過也'],
+      ['黃花','wong4 faa1','<span class="hl-red">菊花</span>（詞人用以自況年華老去）。','滿地黃花堆積'],
+      ['憔悴損','ciu4 seoi6 syun2','枯萎凋零到了極點。損：極、甚。','憔悴損'],
+      ['堪摘','ham1 zaak6','值得採摘、能夠採摘。','如今有誰堪摘'],
+      ['怎生得黑','zam2 sang1 dak1 hak1','怎樣才能熬到天黑？怎生：怎麼、怎樣。','獨自怎生得黑'],
+      ['次第','ci3 dai6','<span class="hl-red">光景、情形</span>。了得：概括得了。','這次第，怎一箇、愁字了得']
+    ]
+  },
+  qingyuan: {
+    theme: 'song', title: '青玉案・元夕（辛棄疾）',
+    body: '東風夜放花千樹①，更吹落、星如雨②。寶馬雕車香滿路③。鳳簫聲動④，玉壺光轉⑤，一夜魚龍舞⑥。\n蛾兒雪柳黃金縷⑦，笑語盈盈暗香去⑧。眾裏尋他千百度⑨，驀然迴首⑩，那人卻在、燈火闌珊處⑪。',
+    trans: '夜裏滿城花燈，好像春風把千萬棵樹的花吹開了，又吹落漫天煙火如繁星如雨。華麗的車馬經過，香氣瀰漫道路。悠揚的簫聲迴盪，明月（或玉壺花燈）流轉，整夜都有魚龍燈舞表演。\n盛裝打扮的婦女頭戴美麗飾物，說笑着留下淡淡香氣走過。我在人群中尋找她千百遍，忽然回頭一看，那個人卻獨自站在燈火稀疏零落的地方。',
+    notes: [
+      ['花千樹','faa1 cin1 syu6','借喻滿城<span class="hl-red">花燈</span>繁密如春風吹開千樹之花。','東風夜放花千樹'],
+      ['星如雨','sing1 jyu4 jyu5','借喻漫天<span class="hl-red">煙火／燈火</span>如繁星落下。','更吹落、星如雨'],
+      ['寶馬雕車','bou2 maa5 diu1 ce1','裝飾華麗的馬車。','寶馬雕車香滿路'],
+      ['鳳簫','fung6 siu1','精美的排簫，借指悠揚樂聲。','鳳簫聲動'],
+      ['玉壺','juk6 wu4','比喻<span class="hl-red">明月</span>（一說玉壺形花燈）。','玉壺光轉'],
+      ['魚龍舞','jyu4 lung4 mou5','元宵節的魚燈、龍燈表演。','一夜魚龍舞'],
+      ['蛾兒雪柳黃金縷','ngo4 ji4 syut3 lau5 wong4 gam1 leoi5','宋代婦女元宵節佩戴的精美頭飾。','蛾兒雪柳黃金縷'],
+      ['盈盈','jing4 jing4','充溢、充滿的樣子。','笑語盈盈暗香去'],
+      ['去','heoi3','<span class="hl-red">走過</span>、離去。','笑語盈盈暗香去'],
+      ['千百度','cin1 baak3 dou6','千百遍、無數次。','眾裏尋他千百度'],
+      ['驀然','mak6 jin4','<span class="hl-red">忽然、猛然</span>。','驀然迴首'],
+      ['闌珊','laan4 saan1','<span class="hl-red">稀疏、零落、衰落</span>。','燈火闌珊處'],
+      ['元夕','jyun4 zik6','農曆正月十五<span class="hl-red">元宵節夜晚</span>。','青玉案・元夕'],
+      ['那人','naa5 jan4','詞人苦苦尋覓的意中人，實為<span class="hl-red">作者自喻</span>孤高不群。','那人卻在、燈火闌珊處']
+    ]
+  },
+  xiaoyao: {
+    theme: 'xiaoyao', title: '逍遙遊・節錄（《莊子》）',
+    body: '惠子謂莊子曰：「魏王貽我大瓠之種①，我樹之成而實五石②。以盛水漿，其堅不能自舉也③。剖之以為瓢④，則瓠落無所容⑤。非不呺然大也⑥，吾為其無用而掊之⑦。」\n莊子曰：「夫子固拙於用大矣⑧！宋人有善為不龜手之藥者⑨，世世以洴澼絖為事⑩。客聞之，請買其方百金⑪。聚族而謀曰：『我世世為洴澼絖，不過數金；今一朝而鬻技百金⑫，請與之。』客得之，以說吳王⑬。越有難，吳王使之將⑭，冬與越人水戰，大敗越人，裂地而封之⑮。能不龜手，一也⑯；或以封，或不免於洴澼絖，則所用之異也。今子有五石之瓠，何不慮以為大樽而浮於江湖⑰，而憂其瓠落無所容？則夫子猶有蓬之心也夫⑱！」\n惠子謂莊子曰：「吾有大樹，人謂之樗⑲。其大本擁腫而不中繩墨⑳，其小枝卷曲而不中規矩㉑，立之塗㉒，匠者不顧㉓。今子之言，大而無用，眾所同去也㉔。」\n莊子曰：「子獨不見狸狌乎㉕？卑身而伏㉖，以候敖者㉗；東西跳梁㉘，不辟高下，中於機辟㉙，死於罔罟㉚。今夫犛牛㉛，其大若垂天之雲；此能為大矣，而不能執鼠。今子有大樹，患其無用，何不樹之於無何有之鄉㉜，廣莫之野㉝，彷徨乎無為其側㉞，逍遙乎寢臥其下㉟？不夭斤斧㊱，物無害者，無所可用，安所困苦哉㊲？」',
+    trans: '惠子對莊子說：「魏王送我大葫蘆種子，我種成後能容納五石。用來盛水，它的堅硬度承受不了水的重量；剖開做勺子，卻大而平淺容不了東西。我嫌它無用便砸碎了。」\n莊子說：「你真不善於用大物啊！宋國人有防手凍裂的藥方，世代漂洗絲絮謀生。有客人出百金買去，獻給吳王，冬天水戰大敗越國而獲封地。同樣是藥方，用法不同結果迥異。你為何不把大葫蘆繫在腰間作腰舟浮游江湖呢？看來你心竅還是像蓬草般閉塞不通啊！」\n惠子又說：「我有棵大樗樹，樹幹多贅瘤不合墨線，小枝彎曲不合規矩，長在路旁木匠都不看一眼。你的言論就像它一樣大而無用，大家都會捨棄。」\n莊子說：「你難道沒見過野貓黃鼠狼嗎？伏身捕獵、四處跳躍，結果中了陷阱羅網而死。犛牛大如天邊雲彩，卻不會捉老鼠。你這棵大樹既怕無用，為何不種在寬曠無人的郊野，在樹旁悠然徘徊、在樹下逍遙躺臥呢？它不會遭斧頭砍伐，無物傷害它，沒甚麼世俗用處，又有甚麼困苦呢？」',
+    notes: [
+      ['貽','ji4','<span class="hl-red">贈送</span>。瓠：葫蘆。','魏王貽我大瓠之種'],
+      ['樹','syu6','<span class="hl-red">種植</span>（動詞）。','我樹之成而實五石'],
+      ['實','sat6','<span class="hl-red">容受、容納</span>。石：容量單位。','我樹之成而實五石'],
+      ['自舉','zi6 geoi2','承受自身盛水的重量而提起來。','其堅不能自舉也'],
+      ['瓢','piu4','舀水的勺子。','剖之以為瓢'],
+      ['瓠落','wu6 lok6','大而平淺空廓的樣子。','則瓠落無所容'],
+      ['呺然','hiu1 jin4','龐大中空的樣子。','非不呺然大也'],
+      ['掊之','pau2 zi1','<span class="hl-red">擊破、砸碎</span>它。','吾為其無用而掊之'],
+      ['拙於用大','zyut3 jyu1 jung6 daai6','不善於運用大物。','夫子固拙於用大矣'],
+      ['不龜手','bat1 gwan1 sau2','不使手凍裂。龜：讀<span class="hl-red">軍</span>，皮膚受凍裂開。','善為不龜手之藥者'],
+      ['洴澼絖','ping4 pik1 kwong3','在水中<span class="hl-red">漂洗絲絮</span>。絖：絲絮。','世世以洴澼絖為事'],
+      ['方','fong1','藥方。','請買其方百金'],
+      ['鬻','juk6','<span class="hl-red">出售、賣</span>。','今一朝而鬻技百金'],
+      ['說吳王','seoi3 ng4 wong4','游說吳王。說：讀<span class="hl-red">稅</span>。','以說吳王'],
+      ['將','zoeng3','統率軍隊、任將領（動詞）。','吳王使之將'],
+      ['裂地而封之','lit6 dei6 ji4 fung1 zi1','劃分土地封賞給他。','裂地而封之'],
+      ['一也','jat1 jaa5','是一樣的。','能不龜手，一也'],
+      ['慮','leoi6','<span class="hl-red">用繩結繫</span>（通「勴」）。','何不慮以為大樽'],
+      ['大樽','daai6 zeon1','繫在腰間助浮渡水的<span class="hl-red">腰舟</span>。','以為大樽而浮於江湖'],
+      ['蓬之心','pung4 zi1 sam1','像蓬草般彎曲閉塞的心竅，喻<span class="hl-red">思路閉塞、不通達事理</span>。','則夫子猶有蓬之心也夫'],
+      ['樗','syu1','臭椿樹，木質粗劣。','人謂之樗'],
+      ['大本擁腫','daai6 bun2 jung2 zung2','樹幹上長滿<span class="hl-red">贅瘤</span>。大本：主幹。','其大本擁腫而不中繩墨'],
+      ['不中繩墨','bat1 zung3 sing4 mak6','不符合木工拉直的墨線標準。中：符合。','而不中繩墨'],
+      ['卷曲','gyun2 kuk1','蜷縮彎曲。','其小枝卷曲而不中規矩'],
+      ['規矩','kwai1 geoi2','畫圓的圓規與畫方的曲尺。','而不中規矩'],
+      ['塗','tou4','通「<span class="hl-red">途</span>」，道路。','立之塗'],
+      ['不顧','bat1 gu3','不回頭看一眼（不屑一顧）。','匠者不顧'],
+      ['同去','tung4 heoi3','一同捨棄、離去。','眾所同去也'],
+      ['獨','duk6','<span class="hl-red">難道</span>。','子獨不見狸狌乎'],
+      ['狸狌','lei4 sang1','野貓和黃鼠狼。','子獨不見狸狌乎'],
+      ['卑身而伏','bei1 san1 ji4 fuk6','壓低身子埋伏。','卑身而伏'],
+      ['敖者','ngou4 ze2','出來遊蕩的小動物。敖：通「遨」。','以候敖者'],
+      ['跳梁','tiu3 loeng4','四處跳躍。','東西跳梁'],
+      ['不辟高下','bat1 bei6 gou1 haa6','不顧高低地勢。辟：通「避」。','不辟高下'],
+      ['機辟','gei1 pik1','捕獸的機關陷阱。','中於機辟'],
+      ['罔罟','mong5 gu2','捕獸的羅網。罔：通「網」。','死於罔罟'],
+      ['犛牛','lei4 ngau4','體形極龐大的氂牛。','今夫犛牛'],
+      ['垂天之雲','seoi4 tin1 zi1 wan4','掛在天邊的雲彩，極言其大。','其大若垂天之雲'],
+      ['執鼠','zap1 syu2','捕捉老鼠。','而不能執鼠'],
+      ['無何有之鄉','mou4 ho4 jau5 zi1 hoeng1','寬曠而甚麼都沒有的地方（理想自由境界）。','樹之於無何有之鄉'],
+      ['廣莫之野','gwong2 mok6 zi1 je5','廣大空曠的原野。莫：通「漠」。','廣莫之野'],
+      ['彷徨','pong4 wong4','<span class="hl-red">徘徊、放任自得</span>。','彷徨乎無為其側'],
+      ['逍遙','siu1 jiu4','悠然自得、無拘無束。','逍遙乎寢臥其下'],
+      ['夭','jiu2','<span class="hl-red">夭折、摧殘</span>。斤斧：斧頭。','不夭斤斧'],
+      ['安所困苦哉','on1 so2 kwan3 fu2 zoi1','又有甚麼困苦呢？安所：哪裏有。','安所困苦哉'],
+      ['固','gu3','實在、本來。','夫子固拙於用大矣']
+    ]
+  }
+};
+
+// 展開全部 288 張注釋卡
+const ALL_CARDS = [];
+Object.entries(TEXT_DB).forEach(([textKey, t]) => {
+  t.notes.forEach((n, idx) => {
+    ALL_CARDS.push({
+      id: `${textKey}_${idx + 1}`,
+      theme: t.theme,
+      textKey,
+      textTitle: t.title,
+      num: idx + 1,
+      term: n[0],
+      yue: n[1],
+      def: n[2],
+      ctx: n[3]
+    });
+  });
+});
+
+/* ==========================================================================
+   4. FSRS-4.5 排程引擎 (17 權重 + 冪次遺忘曲線)
+   ========================================================================== */
+const DEFAULT_W = [0.4072,1.1829,3.1262,15.4722,7.2102,0.5316,1.0651,0.0234,1.616,0.1544,1.0824,1.9813,0.0953,0.2975,2.2042,0.2407,2.9466];
+const FSRS_KEY = 'dse_hub_fsrs_v2';
+let fsrsData = safeStore.get(FSRS_KEY, {
+  cards: {},
+  settings: { retention: 0.9, dseDate: '2027-04-09', jumpDays: false, w: [...DEFAULT_W] },
+  history: []
+});
+if (!fsrsData.settings) fsrsData.settings = { retention: 0.9, dseDate: '2027-04-09', jumpDays: false, w: [...DEFAULT_W] };
+if (!fsrsData.cards) fsrsData.cards = {};
+
+function saveFSRS() { safeStore.set(FSRS_KEY, fsrsData); }
+
+function getCardState(id) {
+  return fsrsData.cards[id] || { state: 'new', s: 0, d: 5, reps: 0, lapses: 0, due: 0, last: 0 };
+}
+
+function calcR(tDays, s) {
+  if (!s || s <= 0) return 0;
+  return Math.pow(1 + tDays / (9 * s), -1);
+}
+
+function nextIntervalDays(s, retention) {
+  const days = Math.max(1, Math.round(9 * s * (1 / retention - 1)));
+  const maxD = getMaxInterval();
+  return Math.min(days, maxD);
+}
+
+function getMaxInterval() {
+  const target = new Date(fsrsData.settings.dseDate || '2027-04-09').getTime();
+  const diff = Math.ceil((target - Date.now()) / 86400000);
+  return Math.max(7, Math.min(365, isNaN(diff) ? 180 : diff));
+}
+
+function previewSchedule(id, grade) {
+  const st = getCardState(id);
+  const w = fsrsData.settings.w || DEFAULT_W;
+  const ret = fsrsData.settings.retention || 0.9;
+  const now = Date.now();
+  const ns = { ...st };
+
+  if (st.state === 'new' || st.reps === 0) {
+    ns.s = Math.max(0.1, w[grade - 1]);
+    ns.d = Math.min(10, Math.max(1, w[4] - (grade - 3) * w[5]));
+    ns.reps = 1;
+    if (grade === 1) {
+      ns.lapses++;
+      ns.state = 'learning';
+      const mins = fsrsData.settings.jumpDays ? 1440 : 1;
+      ns.due = now + mins * 60000;
+      return { state: ns, label: fsrsData.settings.jumpDays ? '1天' : '1分鐘' };
+    } else if (grade === 2 && !fsrsData.settings.jumpDays) {
+      ns.state = 'learning';
+      ns.due = now + 6 * 60000;
+      return { state: ns, label: '6分鐘' };
+    } else if (grade === 3 && !fsrsData.settings.jumpDays) {
+      ns.state = 'learning';
+      ns.due = now + 10 * 60000;
+      return { state: ns, label: '10分鐘' };
+    } else {
+      ns.state = 'review';
+      const d = nextIntervalDays(ns.s, ret);
+      ns.due = now + d * 86400000;
+      return { state: ns, label: `${d}天` };
+    }
+  } else {
+    const elapsed = Math.max(0.01, (now - (st.last || now)) / 86400000);
+    const r = calcR(elapsed, st.s);
+    ns.d = Math.min(10, Math.max(1, st.d - w[6] * (grade - 3)));
+    ns.reps = st.reps + 1;
+    if (grade === 1) {
+      ns.lapses++;
+      ns.s = Math.max(0.1, w[11] * Math.pow(ns.d, -w[12]) * (Math.pow(st.s + 1, w[13]) - 1) * Math.exp(w[14] * (1 - r)));
+      ns.state = 'relearning';
+      const mins = fsrsData.settings.jumpDays ? 1440 : 10;
+      ns.due = now + mins * 60000;
+      return { state: ns, label: fsrsData.settings.jumpDays ? '1天' : '10分鐘' };
+    } else {
+      const hardP = grade === 2 ? w[15] : 1;
+      const easyB = grade === 4 ? w[16] : 1;
+      ns.s = st.s * (1 + Math.exp(w[8]) * (11 - ns.d) * Math.pow(st.s, -w[9]) * (Math.exp(w[10] * (1 - r)) - 1) * hardP * easyB);
+      ns.state = 'review';
+      const d = nextIntervalDays(ns.s, ret);
+      ns.due = now + d * 86400000;
+      return { state: ns, label: `${d}天` };
+    }
+  }
+}
+
+/* ==========================================================================
+   5. 79 題校內評估真題 (港大同學會書院四份評估真題完整保留)
+   ========================================================================== */
+const SCHOOL_EXAMS = {
+  ren: [
+    ['論仁・語譯','「不仁者，不可以久處約，不可以長處樂。」試譯為白話文。（2分）','不仁的人，不能長久處於窮困之中，也不能長久處於安樂之中。','陷阱：勿將「約」誤譯為「約定」，應解作「窮困」。'],
+    ['論仁・內容','為何孔子說「仁者安仁，知者利仁」？兩者境界有何分別？（4分）','仁者本於內心熱愛仁道，視行仁為本分，境界最高；智者因深知行仁有利於己而行仁，屬次一等境界。','陷阱：兩者皆行仁，切勿將「知者」貶低為小人。'],
+    ['論仁・摘錄','君子在任何時刻都不違背仁德，試摘錄原文。（2分）','君子無終食之間違仁，造次必於是，顛沛必於是。','陷阱：須完整摘錄三句。'],
+    ['論仁・義理','「克己復禮為仁」中「克己」與「復禮」有何關係？（3分）','克己是內在修養（克制私慾），復禮是外在規範（言行合禮）；唯有先克制私慾，方能使言行合乎禮節，達致仁境。',''],
+    ['論仁・主旨','「無求生以害仁，有殺身以成仁」體現儒家怎樣的生死觀？（3分）','重義輕生，視仁德高於個人生命，寧可犧牲性命也不違背仁道。',''],
+    ['論孝・語譯','「生，事之以禮；死，葬之以禮，祭之以禮。」（2分）','父母在世時依禮侍奉，去世後依禮安葬，並依禮祭祀。',''],
+    ['論孝・論證','孔子為何以「犬馬」比喻只「能養」而不「敬」的行為？（3分）','以犬馬也能得到飼養作類比，指出若對父母欠缺敬意，便與飼養牲畜無異，突顯「敬」才是孝的核心。','陷阱：必須點出「敬」字。'],
+    ['論孝・實踐','面對父母過錯，子女應如何做到「幾諫」與「勞而不怨」？（4分）','態度須委婉輕聲勸諫；若父母不聽從，仍須保持恭敬不違逆，即使內心憂愁操勞亦不埋怨。',''],
+    ['論孝・情感','「父母之年，不可不知也。一則以喜，一則以懼。」試析喜與懼之由。（3分）','喜父母長壽康健，懼父母年事漸高、日漸衰老，體現子女深切關愛。',''],
+    ['論君子・比較','「君子坦蕩蕩，小人長戚戚」運用甚麼手法？有何效果？（3分）','對比手法。突顯君子內心光明無愧故寬廣舒泰，小人患得患失故常憂愁局促。',''],
+    ['論君子・因果','司馬牛問君子，孔子為何說「內省不疚，夫何憂何懼」？（3分）','反省自身言行皆合乎道義、問心無愧，自然無所憂慮恐懼。',''],
+    ['論君子・修養','試述「義以為質，禮以行之，孫以出之，信以成之」四者層次。（4分）','以道義為根本，依禮節實行，以謙遜態度表達，以誠信完成，四者相輔相成。','陷阱：「孫」通「遜」，切勿解作孫子。'],
+    ['論君子・跨段','結合「求諸己」與「病無能」，說明君子面對挫折的態度。（3分）','凡事反求諸己，只擔憂自己能力不足，不怨天尤人，亦不計較他人是否賞識。','']
+  ],
+  fish: [
+    ['魚我・比喻','孟子以「魚」和「熊掌」分別比喻甚麼？有何論證效果？（3分）','魚喻「生」，熊掌喻「義」；以日常美食取捨深入淺出帶出「捨生取義」的道理。',''],
+    ['魚我・推論','文中如何運用反證法證明人「所欲有甚於生者，所惡有甚於死者」？（4分）','假設人無比生更欲、比死更惡之物，則為求生避禍必無所不用其極；但事實上有人不肯為求生而行不義，故反證義重於生。',''],
+    ['魚我・詞解','解釋「故不為苟得也」及「故患有所不辟也」中的「苟得」與「辟」。（2分）','苟得：苟且偷生；辟：通「避」，躲避。',''],
+    ['魚我・本心','「非獨賢者有是心也，人皆有之，賢者能勿喪耳」中的「是心」指甚麼？（2分）','指人天生的羞惡之心（重義輕生之本心）。',''],
+    ['魚我・舉例','「一簞食，一豆羹」的例子中，行道之人與乞人為何寧死不受？（3分）','因施捨者「嘑爾」「蹴爾」態度極盡侮辱，違背禮義尊嚴，故寧死不受。',''],
+    ['魚我・對比','試分析「一簞食」與「萬鍾」兩組事例的對比效果。（4分）','前者關乎生死卻堅持禮義不受侮辱；後者僅為錦上添花卻不辨禮義而受之，強烈諷刺見利忘義者「失其本心」。',''],
+    ['魚我・詞解','「所識窮乏者得我與」中「得」與「與」各作何解？（2分）','得：通「德」，感激恩德；與：通「歟」，疑問語氣詞。','陷阱：兩字皆為通假字。'],
+    ['魚我・修辭','「鄉為身死而不受，今為宮室之美為之……」運用了甚麼修辭？有何效果？（3分）','排比、對比。增強文章氣勢，層層逼問，突顯貪圖享樂者前後矛盾、荒謬可笑。',''],
+    ['魚我・語譯','「是亦不可以已乎？此之謂失其本心。」（2分）','這種做法難道不可以停止嗎？這就叫做喪失了人的本心。',''],
+    ['魚我・主旨','孟子認為人喪失本心的根本原因是甚麼？（3分）','受外在物質利慾（宮室之美、妻妾之奉、虛榮）蒙蔽，忘卻固有羞惡之心。',''],
+    ['魚我・結構','第一段與第二段在論證結構上有何關係？（3分）','第一段以比喻與正反推理論證「義重於生」且人皆有本心；第二段以簞食與萬鍾實例具體印證「勿喪」與「失本心」。',''],
+    ['魚我・思辨','現今社會有人認為「留得青山在，哪怕沒柴燒」，這與孟子「捨生取義」是否衝突？（4分）','言之成理即可：若為保命而背棄道德底線則衝突；若在不違背大義前提下保存實力以待日後行義則不衝突。',''],
+    ['魚我・跨篇','比較孟子「捨生取義」與孔子「殺身成仁」的共通處。（3分）','兩者均主張道德價值（仁／義）高於個人生命，在生死與道義衝突時寧捨生命以全氣節。','']
+  ],
+  xishan: [
+    ['西山・詞解','解釋「自余為僇人，居是州，恆惴慄」中「僇人」與「惴慄」。（2分）','僇人：受過刑戮的罪人（自指被貶）；惴慄：恐懼不安。',''],
+    ['西山・鋪墊','第一段詳寫未遊西山前的「施施而行，漫漫而遊」有何作用？（4分）','表現作者被貶後借遊山水排遣抑鬱卻未能真正釋懷，並為下文「始得」西山作鋪墊與反襯。',''],
+    ['西山・文眼','「始得」二字在文中如何呼應並貫串全文？（4分）','開首寫「未始知西山之怪特」，中段「始指異之」，結尾「然後知吾嚮之未始遊，遊於是乎始」，前後呼應。',''],
+    ['西山・寫景','「尺寸千里，攢蹙累積，莫得遯隱」如何寫出西山之高？（3分）','以俯視視角寫千里數州土壤縮於尺寸之間、層疊無所遁形，側面襯托西山極高。',''],
+    ['西山・象徵','「然後知是山之特立，不與培塿為類」寄託了柳宗元怎樣的自況？（3分）','以西山高聳特立自喻品格高潔、才華出眾，不願與庸俗小人（培塿）同流合污。',''],
+    ['西山・境界','試析「心凝形釋，與萬化冥合」所達致的心理境界。（3分）','心神凝聚、忘卻形體束縛，與大自然萬物融為一體，徹底忘懷被貶之憂懼。',''],
+    ['西山・對比','比較遊西山前「傾壺而醉」與遊西山時「頹然就醉」的心境差異。（4分）','前者是借酒澆愁、逃避現實的沉悶之醉；後者是陶醉美景、物我兩忘的暢快之醉。',''],
+    ['西山・結構','「蒼然暮色，自遠而至，至無所見，而猶不欲歸」反映作者何種心情？（2分）','對西山美景與超然心境依依不捨，流連忘返。',''],
+    ['西山・跨篇','柳宗元遊西山後忘懷貶謫，與蘇軾《念奴嬌》的自我開解有何異同？（4分）','同：皆在逆境中藉自然山水尋得精神解脫。異：柳宗元藉物我冥合忘憂，蘇軾藉人生如夢、邀月共飲達致曠達。','']
+  ],
+  yueyang: [
+    ['岳陽樓・緣起','范仲淹在第一段交代滕子京「政通人和，百廢具興」有何用意？（3分）','肯定滕子京被貶後仍勤政愛民的政績，並隱含勸勉之意，為下文「古仁人」胸襟作鋪墊。',''],
+    ['岳陽樓・寫景','第二段如何概括洞庭湖的「大觀」？試從空間與時間兩方面說明。（4分）','空間上「銜遠山，吞長江，橫無際涯」寫其壯闊；時間上「朝暉夕陰，氣象萬千」寫其瞬息萬變。',''],
+    ['岳陽樓・對比','比較第三段陰雨之景與第四段晴明之景分別引發遷客騷人何種感情？（4分）','陰雨蕭條引發去國懷鄉、憂讒畏譏之悲；晴明壯麗引發心曠神怡、寵辱偕忘之喜。',''],
+    ['岳陽樓・詞解','解釋「浮光躍金，靜影沉璧」的比喻手法。（3分）','把微風吹拂下浮動的月光比喻為跳躍的碎金，把平靜水中的月影比喻為沉落水底的玉璧，一動一靜極富美感。',''],
+    ['岳陽樓・主旨','古仁人為何能「不以物喜，不以己悲」？（3分）','因他們心繫國家百姓，超脫個人榮辱得失，不隨外在環境陰晴或仕途順逆而動搖志向。',''],
+    ['岳陽樓・修辭','「居廟堂之高，則憂其民；處江湖之遠，則憂其君」運用了甚麼手法？（3分）','對偶、借代（廟堂代朝廷，江湖代在野），突顯無論進退皆憂國憂民。',''],
+    ['岳陽樓・名句','闡釋「先天下之憂而憂，後天下之樂而樂」的精神內涵。（3分）','以天下蒼生福祉為先，在眾人尚未憂慮前先承擔憂患，待天下人安樂後方才享樂。',''],
+    ['岳陽樓・結尾','「微斯人，吾誰與歸？」表現范仲淹怎樣的志向與對滕子京的期許？（3分）','自許以古仁人為榜樣，同時委婉勉勵被貶的滕子京共勉，切勿如遷客騷人般沉溺個人悲喜。','']
+  ],
+  tang: [
+    ['山居秋暝・動靜','「明月松間照，清泉石上流」如何展現動靜結合之美？（3分）','明月靜照松林為靜景，清泉流淌石上為動景，靜中有動，營造清幽明淨意境。',''],
+    ['山居秋暝・用典','「隨意春芳歇，王孫自可留」反用了哪個典故？有何表達效果？（3分）','反用《楚辭・招隱士》「王孫歸來，山中不可以久留」，強調山中秋景極美，自己樂意長留歸隱。',''],
+    ['月下獨酌・情感','梳理李白在《月下獨酌》中「孤獨→熱鬧→更孤獨」的情感起伏。（4分）','開首獨酌無親顯孤獨；繼而邀月對影歌舞營造熱鬧；最後醒後分散、結無情遊，反襯現實更深的寂寞。',''],
+    ['月下獨酌・詞解','「永結無情遊，相期邈雲漢」表現李白怎樣的性格？（3分）','超凡脫俗、豪放浪漫，寧與明月清影結伴亦不願與世俗同流。',''],
+    ['登樓・手法','「花近高樓傷客心」為何見繁花反覺傷心？（3分）','以樂景襯哀情。繁花似錦反襯國家萬方多難、自己漂泊作客的沉痛心情。',''],
+    ['登樓・煉字','分析「錦江春色來天地，玉壘浮雲變古今」的意境與氣勢。（4分）','「來」寫春色鋪天蓋地之雄闊，「變」雙關雲彩與古今興亡，格局宏大沉鬱。',''],
+    ['登樓・結構','頸聯「北極朝廷終不改，西山寇盜莫相侵」表達了杜甫甚麼信念？（3分）','對大唐國運終究穩固的堅定信心，以及對吐蕃入侵的義憤與斥責。',''],
+    ['唐詩・跨篇','比較王維《山居秋暝》與杜甫《登樓》對現實政治的態度。（4分）','王維厭倦官場、嚮往恬淡歸隱；杜甫雖懷才不遇、年老日暮，仍心繫朝廷、渴望報國。','']
+  ],
+  song: [
+    ['念奴嬌・起筆','「大江東去，浪淘盡、千古風流人物」奠定了全詞怎樣的基調？（3分）','雄渾豪放、蒼涼深沉，將空間之廣與歷史之久融為一體。',''],
+    ['念奴嬌・寫景','「亂石穿空，驚濤拍岸，捲起千堆雪」如何從視聽觸覺描寫赤壁？（4分）','視覺寫亂石陡峭與雪白浪花，聽覺與動感寫驚濤拍岸，氣勢磅礴，渲染古戰場險峻。',''],
+    ['念奴嬌・人物','詞中插入「小喬初嫁了」一筆對刻畫周瑜有何作用？（3分）','以美人襯英雄，突顯周瑜年輕得志、風度翩翩，從而加強對蘇軾年老無成的反襯。',''],
+    ['念奴嬌・轉折','下片由「早生華髮」轉入「人間如夢，一尊還酹江月」，體現何種思想？（3分）','體現蘇軾由壯志未酬的悲慨轉為豁達超脫，藉江月永恆化解人生失意。',''],
+    ['聲聲慢・疊字','「尋尋覓覓，冷冷清清，悽悽慘慘戚戚」十四字為何被譽為千古絕唱？（4分）','由動作（尋覓）寫到環境（冷清）再寫到內心（悽慘悲痛），層層遞進，奠定全詞悲涼基調。',''],
+    ['聲聲慢・意象','「雁過也，正傷心，卻是舊時相識」蘊含詞人怎樣的身世之痛？（3分）','北雁南飛勾起對北方故國與家鄉的思念，以及國破家亡、南渡漂泊的哀痛。',''],
+    ['聲聲慢・自況','「滿地黃花堆積，憔悴損」如何寄託詞人情感？（3分）','以凋零憔悴的菊花自喻年華老去、孤苦飄零、無人憐惜。',''],
+    ['聲聲慢・結句','「這次第，怎一箇、愁字了得」有何表達效果？（3分）','總結全詞無盡哀景與深愁，說明國恨家愁喪夫之痛交織，遠非一個「愁」字所能承載。',''],
+    ['青玉案・反襯','上片極力鋪寫元夕繁華熱鬧，對下片「那人」有何作用？（4分）','以滿城張燈結綵、車水馬龍與婦女盛裝出遊的喧鬧，強烈反襯「那人」獨處燈火闌珊處的孤高脫俗。',''],
+    ['青玉案・自喻','辛棄疾藉「那人」表達了怎樣的政治抱負與人格堅持？（3分）','不願如南宋朝廷般沉醉偏安繁華，寧可甘於寂寞也要堅守抗金復國理想，不同流合污。',''],
+    ['宋詞・跨篇','比較蘇軾《念奴嬌》與辛棄疾《青玉案》抒發懷才不遇手法之異同。（4分）','同：皆藉他者寄情。異：蘇軾藉歷史英雄周瑜反襯自己老去；辛棄疾藉燈火闌珊處的「那人」直接自喻孤高。','']
+  ],
+  xiaoyao: [
+    ['逍遙遊・詞解','解釋「我樹之成而實五石」中「樹」與「實」。（2分）','樹：種植；實：容受、容納。',''],
+    ['逍遙遊・詞解','解釋「今一朝而鬻技百金」與「不夭斤斧」中「鬻」與「夭」。（2分）','鬻：出售、賣；夭：夭折、摧殘。',''],
+    ['逍遙遊・大瓠','惠施為何認為五石大瓠無用而掊之？（2分）','盛水不夠堅硬無法提起；剖作勺子又大而平淺容納不了東西。',''],
+    ['逍遙遊・寓言','「不龜手之藥」的故事如何反駁惠施？（3分）','說明同一事物因用法不同而價值迥異，關鍵在於能否擺脫世俗成見、善於「用大」。',''],
+    ['逍遙遊・腰舟','莊子建議把大瓠「慮以為大樽而浮於江湖」有何深意？（3分）','教人跳出功利實用框架，順應事物本性，享受無拘無束的精神逍遙。',''],
+    ['逍遙遊・蓬心','莊子批評惠施「猶有蓬之心也夫」，「蓬之心」比喻甚麼？（2分）','比喻心竅如蓬草般彎曲閉塞，受世俗成見束縛而不通達事理。',''],
+    ['逍遙遊・描寫','惠施如何從正反／直接間接兩方面描寫大樗無用？（3分）','直接寫其主幹擁腫不中繩墨、小枝卷曲不中規矩；間接寫「立之塗，匠者不顧」。',''],
+    ['逍遙遊・比喻','惠施以大樗比喻甚麼？（2分）','比喻莊子的言論「大而無用」，不切實際，被眾人捨棄。',''],
+    ['逍遙遊・對比','狸狌與犛牛的對比說明了甚麼道理？（4分）','狸狌靈巧能捕鼠（世俗有用）反中陷阱而死；犛牛龐大不能執鼠（世俗無用）反全身遠禍，證明「無用之用」能保身全性。',''],
+    ['逍遙遊・境界','「無何有之鄉，廣莫之野」象徵怎樣的境界？（3分）','象徵超脫世俗功利與塵世紛擾、完全自由自在的精神世界。',''],
+    ['逍遙遊・修辭','「無所可用，安所困苦哉？」運用何種修辭？有何效果？（3分）','反問。加強語氣，有力肯定「無用」反而無災無禍、最為逍遙。',''],
+    ['逍遙遊・結構','全文以兩次「惠子謂莊子曰」展開對話，有何寫作優點？（3分）','以問答體層層深入，由大瓠（善用其大）推進至大樗（無用之大用），說理生動流暢。',''],
+    ['逍遙遊・時代','結合戰國時代背景，說明莊子提倡「無用之用」的現實意義。（3分）','戰國紛亂、君主猜忌，有才幹者易捲入權爭招禍，莊子藉此主張遠離名利政治以保身全性。',''],
+    ['逍遙遊・語譯','試譯「何不慮以為大樽而浮於江湖」。（2分）','為甚麼不用繩結繫在腰間作為腰舟，浮游於江湖水上呢？',''],
+    ['逍遙遊・語譯','試譯「彷徨乎無為其側，逍遙乎寢臥其下」。（2分）','在樹旁悠然自得地徘徊，在樹下無拘無束地躺臥。',''],
+    ['逍遙遊・思辨','在現代競爭社會，莊子「無用之用」是否仍有啟發意義？（4分）','有啟發：提醒人們不必盲從單一功利標準，懂得欣賞多元價值，減輕焦慮並保存本性。',''],
+    ['逍遙遊・跨篇','比較莊子《逍遙遊》與范仲淹《岳陽樓記》對入世與出世的不同態度。（4分）','莊子崇尚出世，主張無為逍遙、保身全性；范仲淹積極入世，主張先憂後樂、以天下為己任。','']
+  ]
+};
+
+/* ==========================================================================
+   6. 本次新增三份 PDF 完整 52 題《📘 DSE 專項題庫》資料
+   支援 5 種互動題型：vocab, trans, quote, table, qa (含 stances 雙立場範文)
+   ========================================================================== */
+const SPECIAL_BANK = {
+  tang: {
+    cats: ['全部','字詞語譯','山居秋暝','月下獨酌','登樓','跨篇比較'],
+    items: [
+      { id:'t_q1', num:'Q1', cat:'字詞語譯', title:'字詞解釋', marks:5, type:'vocab',
+        subs:[
+          { q:'(1) 隨意春芳<span class="hl-ul">歇</span>。（《山居秋暝》）', word:'歇', ans:'凋謝', m:1 },
+          { q:'(2) 暫伴月<span class="hl-ul">將</span>影。（《月下獨酌》）', word:'將', ans:'和', m:1 },
+          { q:'(3) 相期<span class="hl-ul">邈</span>雲漢。（《月下獨酌》）', word:'邈', ans:'遙遠', m:1 },
+          { q:'(4) 可憐後主<span class="hl-ul">還</span>祠廟。（《登樓》）', word:'還', ans:'仍', m:1 },
+          { q:'(5) 日暮<span class="hl-ul">聊</span>為《梁甫吟》。（《登樓》）', word:'聊', ans:'姑且／勉強', m:1 }
+        ]
+      },
+      { id:'t_q2', num:'Q2', cat:'字詞語譯', title:'白話語譯', marks:6, type:'trans',
+        subs:[
+          { q:'(1) 明月松間照。（《山居秋暝》）', ans:'皎潔（1分）的月亮在松林間照耀。（1分）', m:2 },
+          { q:'(2) 獨酌無相親。（《月下獨酌》）', ans:'獨個兒自斟自飲（1分），身旁沒有一個親近的人。（1分）', m:2 },
+          { q:'(3) 花近高樓傷客心。（《登樓》）', ans:'繁花在高樓近處（1分）盛放，我在這裏作客，觸景傷情。（1分）', m:2 }
+        ]
+      },
+      { id:'t_q3', num:'Q3', cat:'山居秋暝', title:'《山居秋暝》摘錄與情懷分析', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 作者對於在山中居住有甚麼想法？試摘錄有關的詩句作答。（1分）', ans:'隨意春芳歇，王孫自可留。', m:1 },
+          { type:'qa', label:'(2) 作者抒述了甚麼情懷？他又怎樣抒述這種情懷？試綜合全詩分析說明。（4分）',
+            points:['抒述了他對世俗官場的厭倦，樂意歸隱山林的情懷。（1分）','描寫山間秋夜雨後的景色，描寫了浣女洗衣回來發出喧鬧聲，漁舟駛過使蓮葉擺動。（1分）','表現鄉間生活的純樸可喜，流露出他對恬淡寧靜的山居生活的喜愛，有意歸隱的情懷。（2分）'], m:4 }
+        ]
+      },
+      { id:'t_q4', num:'Q4', cat:'山居秋暝', title:'《山居秋暝》對偶句與描寫對象', marks:3, type:'table',
+        prompt:'試摘錄《山居秋暝》中的對偶句，並指出描寫的對象。',
+        headers:['對偶句','描寫對象'],
+        rows:[
+          [ { blank:'①', ans:'明月松間照，清泉石上流。（1分）' }, { text:'山中的景物。' } ],
+          [ { blank:'②', ans:'竹喧歸浣女，蓮動下漁舟。（1分）' }, { blank:'③', ans:'山中的人事。（1分）' } ]
+        ]
+      },
+      { id:'t_q5', num:'Q5', cat:'山居秋暝', title:'《山居秋暝》反襯描寫幽暗與寂靜', marks:4, type:'table',
+        prompt:'王維《山居秋暝》運用反襯描寫山間晚上的幽暗和寂靜。試以自己的文句把答案填寫在下表之內。',
+        headers:['內容','說明'],
+        rows:[
+          [ { text:'月亮：皎潔的月亮在松林間照耀' }, { blank:'①', ans:'以明月在松林間灑下的明亮月色，反襯山間晚上的幽暗。（2分）' } ],
+          [ { blank:'② 浣女', ans:'竹林裏傳來喧鬧聲，是洗衣服的女子回來了。（2分）' }, { blank:'③', ans:'以竹林傳來婦女洗衣回來時的喧鬧，反襯山間的寂靜。（2分）' } ]
+        ]
+      },
+      { id:'t_q6', num:'Q6', cat:'山居秋暝', title:'《山居秋暝》「浣女」「漁舟」熱鬧情景是否協調', marks:5, type:'qa',
+        prompt:'有人認為《山居秋暝》中描寫「浣女」和「漁舟」的熱鬧情景，與全詩的清靜氣氛並不協調，你同意嗎？試談談你的看法。',
+        points:['(1) 立場：我不同意。（1分）','(2) 說明：竹林間傳來洗衣女子的喧鬧聲，既寫出山村女子天真活潑和無拘無束，也反襯出山村的幽靜；（2分）','蓮葉因漁舟划過而搖動，寫出了水中蓮葉的繁盛茂密，同時也捕捉到山村的動態景色，突顯山村恬淡自然而不冷清，這些情景都與詩中清靜氣氛協調。（2分）']
+      },
+      { id:'t_q7', num:'Q7', cat:'月下獨酌', title:'《月下獨酌》感情起伏填表', marks:3, type:'table',
+        prompt:'《月下獨酌》借月亮與影子抒發李白的感情起伏。試就有關內容完成下表。',
+        headers:['詩句','感情','分析'],
+        rows:[
+          [ { text:'「舉杯邀明月，對影成三人。」' }, { blank:'①', ans:'意氣昂揚／興致勃勃（1分）' }, { text:'作者想像與明月和自己的影子作伴暢飲，氣氛變得熱鬧。' } ],
+          [ { text:'「月既不解飲，影徒隨我身。」' }, { text:'悵惘低沉' }, { blank:'②', ans:'作者發覺月和影根本不解人意，因而感到寂寞。（2分）' } ]
+        ]
+      },
+      { id:'t_q8', num:'Q8', cat:'月下獨酌', title:'《月下獨酌》月亮和影子在「現實」與「想像」中的表現', marks:4, type:'qa',
+        prompt:'在李白《月下獨酌》中，月亮和影子在「現實」和「想像」中有甚麼不同表現？試以自己的文句分別說明。',
+        points:['(1) 現實中：月亮不懂得喝酒，影子只是跟隨着詩人。（2分）','(2) 想像中：詩人唱歌時，月亮在他身邊來回晃動；詩人跳舞時，影子隨他起舞，搖曳散亂。（2分）']
+      },
+      { id:'t_q9', num:'Q9', cat:'月下獨酌', title:'《月下獨酌》互動渲染熱鬧氣氛', marks:3, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 詩人怎樣描寫自己與月亮、影子的互動，渲染出熱鬧的氣氛？試摘錄有關詩句。（1分）', ans:'我歌月徘徊，我舞影零亂。', m:1 },
+          { type:'qa', label:'(2) 試以自己的文句說明。（2分）', points:['詩人放懷高歌起舞，想像明月因喜歡聽他的歌聲而徘徊不去，（1分）','自己的影子也隨他起舞，渲染出熱鬧的氣氛。（1分）'], m:2 }
+        ]
+      },
+      { id:'t_q10', num:'Q10', cat:'月下獨酌', title:'《月下獨酌》清醒與喝醉的交往情況及心情', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 李白認為自己在清醒和喝醉時與月亮和影子的交往情況是怎樣的？試摘錄有關詩句作答。（1分）', ans:'醒時同交歡，醉後各分散。', m:1 },
+          { type:'table', label:'(2) 承上題，李白藉描寫這兩種情況抒發了怎樣的心情？（4分）', headers:['狀況','抒發心情'],
+            rows:[
+              [ { text:'清醒' }, { blank:'①', ans:'他想像自己、月亮和影子三人載歌載舞，以渲染熱鬧的氣氛，反襯自己在現實中的孤單。（2分）' } ],
+              [ { text:'喝醉' }, { blank:'②', ans:'他慨歎醉後就會與月亮和影子分離，抒發了孤單無奈的心情。（2分）' } ]
+            ]
+          }
+        ]
+      },
+      { id:'t_q11', num:'Q11', cat:'月下獨酌', title:'《月下獨酌》現實月影本質與結伴原因', marks:3, type:'qa',
+        prompt:'從《月下獨酌》中「月既不解飲，影徒隨我身」兩句可知現實中的月亮和影子是怎樣的？為甚麼詩人邀請它們結伴同樂？',
+        points:['(1) 現實中的月亮和影子：沒有感情的事物。（1分）','(2) 結伴同樂的原因：詩人在花前月下獨酌無味，身邊沒有朋友，故幻想與這些無感情的死物結伴同樂，才不浪費良辰美景、及時行樂，也藉以排解內心的孤獨和寂寞。（2分）']
+      },
+      { id:'t_q12', num:'Q12', cat:'登樓', title:'《登樓》景物與流露感情填表', marks:6, type:'table',
+        prompt:'試根據《登樓》一詩的內容，以自己的文句把答案填寫在下表之內。',
+        headers:['景物','流露的感情'],
+        rows:[
+          [ { text:'繁花：繁花在高樓近處盛放。' }, { blank:'①', ans:'想起正值國家多難之時，（1分）更覺傷感。（1分）' } ],
+          [ { blank:'② 浮雲', ans:'玉壘山的浮雲在不斷變幻。（2分）' }, { blank:'③', ans:'想起古今世事的變遷，（1分）引起對時局的擔憂。（1分）' } ]
+        ]
+      },
+      { id:'t_q13', num:'Q13', cat:'登樓', title:'《登樓》藉劉禪和諸葛亮抒發個人情懷', marks:4, type:'qa',
+        prompt:'在《登樓》「可憐後主還祠廟，日暮聊為《梁甫吟》」兩句，杜甫如何藉劉禪和諸葛亮這兩位歷史人物抒發個人情懷？',
+        points:['前句寫昏庸的後主劉禪死後仍有祠廟供奉，杜甫藉此暗諷當時在位的代宗與後主一樣昏庸，導致吐蕃入侵，以表達對國事的憂慮；（2分）','後句則引用諸葛亮隱居隆中時喜歡吟誦《梁甫吟》的典故，寄託自己對諸葛亮的仰慕之情及懷才不遇的感慨，暗示希望自己能像諸葛亮般獲重用，為國效力。（2分）']
+      },
+      { id:'t_q14', num:'Q14', cat:'登樓', title:'《登樓》「來」字及「變」字的煉字特點', marks:4, type:'qa',
+        prompt:'《登樓》中「錦江春色來天地，玉壘浮雲變古今」的「來」字及「變」字，如何體現杜甫詩以煉字著稱的特點？',
+        points:['(1)「來」字：指錦江兩岸的春色鋪天蓋地而來，營造出動感、宏大的場景和懾人的氣勢。（2分）','(2)「變」字：一方面指玉壘山的浮雲變幻，另一方面指古今世事變幻莫測，一語雙關，既寫眼前景物，也寫歷史變化。（2分）']
+      },
+      { id:'t_q15', num:'Q15', cat:'跨篇比較', title:'跨篇比較：《月下獨酌》與《登樓》中的「花」', marks:5, type:'qa',
+        prompt:'《月下獨酌》和《登樓》中均提到「花」，作用是否相同？試略加說明。',
+        points:['「花」在兩首詩中作用相同，皆有反襯作用。（1分）','《月下獨酌》中，李白身處繁花盛放的良辰美景，但他卻心情低落，孤獨一人在飲酒，「花」正好反襯他鬱悶的心情；（2分）','《登樓》中，杜甫以春天百花盛開，到處生氣勃勃，反襯國家多難及自己憂國憂民的心情。（2分）']
+      },
+      { id:'t_q16', num:'Q16', cat:'跨篇比較', title:'跨篇比較：《月下獨酌》與《登樓》對春天的感受', marks:5, type:'qa',
+        prompt:'李白的《月下獨酌》和杜甫的《登樓》都是寫春天景色，兩位詩人在詩中所寫對春天的感受，與一般人是否相同？',
+        points:['一般人對春的感受是充滿喜氣、生機處處；而李白和杜甫在詩中流露對春天的感受與一般人不同。（1分）','李白身處繁花盛開、明月高照的優美環境，但卻孤身一人，只能幻想與月、影對飲，因此春天的美麗景色令他更感孤獨和苦悶；（2分）','杜甫看到繁花盛放和錦江一帶的美麗春色，他卻想起國難當前、內憂外患，因此倍感悽愴。（2分）']
+      },
+      { id:'t_q17', num:'Q17', cat:'跨篇比較', title:'跨篇思辨：《登樓》與《聲聲慢・秋情》景物襯托情感效果', marks:4, type:'qa',
+        prompt:'杜甫的《登樓》與李清照的《聲聲慢・秋情》都描寫眼前的景象以襯托個人感受，你認為何者表達情感的效果更佳？試加以說明。',
+        stances:[
+          { name:'立場一：《登樓》效果更佳', text:'我認為《登樓》表達情感的效果更佳。首兩聯以「花近高樓」、「錦江春色」描繪春臨大地，大自然生氣勃勃，「玉壘浮雲」寫山上的浮雲，（1分）一般人登高臨遠，看到美景應感到快樂，但杜甫卻無心欣賞，只是牽掛國難、擔心世情變動，（1分）以樂景反面襯托其哀情，使哀情更突出，充分表達他悽愴的心境。（1分）相比之下，《聲聲慢・秋情》寫庭園中黃花落下、雨打梧桐，以哀景正面襯托作者的愁緒，雖能營造清冷淒涼的氣氛，但不若運用反襯的《登樓》突出。（1分）' },
+          { name:'立場二：《聲聲慢・秋情》效果更佳', text:'我認為《聲聲慢・秋情》表達情感的效果更佳。上片寫「乍暖還寒」、「晚來風急」、「雁過也」；下片寫「滿地黃花堆積」、「梧桐更兼細雨」、「點點滴滴」，從觸覺、視覺和聽覺上寫庭園的寥落，（1分）具體勾勒出作者在冷清的庭園中獨自感歎的景象，以秋雁南歸、黃花落下引起對國破家亡、年華老去的感慨，（1分）上下片均寫哀景，以正面襯托作者的哀情，突出作者難以排遣愁緒。（1分）雖然《登樓》以樂景反襯哀情能突出作者的愁緒，但《聲聲慢・秋情》全詞描繪清冷寥落的景象，有助營造氣氛，使讀者更易感受詞中難以排解的愁緒。（1分）' }
+        ]
+      }
+    ]
+  },
+  song: {
+    cats: ['全部','字詞語譯','念奴嬌','聲聲慢','青玉案','跨篇比較'],
+    items: [
+      { id:'s_q1', num:'Q1', cat:'字詞語譯', title:'字詞解釋', marks:5, type:'vocab',
+        subs:[
+          { q:'(1) 多情應笑我，早生<span class="hl-ul">華</span>髮。（《念奴嬌・赤壁懷古》）', word:'華', ans:'花白', m:1 },
+          { q:'(2) 人間如夢，一尊還<span class="hl-ul">酹</span>江月。（《念奴嬌・赤壁懷古》）', word:'酹', ans:'以酒灑地而祭', m:1 },
+          { q:'(3) 乍暖還寒時候，最難<span class="hl-ul">將息</span>。（《聲聲慢・秋情》）', word:'將息', ans:'調養／休息', m:1 },
+          { q:'(4) 這<span class="hl-ul">次第</span>，怎一箇愁字了得！（《聲聲慢・秋情》）', word:'次第', ans:'情形／光景', m:1 },
+          { q:'(5) 笑語盈盈暗香<span class="hl-ul">去</span>。（《青玉案・元夕》）', word:'去', ans:'走過', m:1 }
+        ]
+      },
+      { id:'s_q2', num:'Q2', cat:'字詞語譯', title:'白話語譯', marks:6, type:'trans',
+        subs:[
+          { q:'(1) 亂石穿空。（《念奴嬌・赤壁懷古》）', ans:'陡峭不平（1分）的石壁插入空中。（1分）', m:2 },
+          { q:'(2) 滿地黃花堆積。（《聲聲慢・秋情》）', ans:'地上到處都堆積（1分）着黃花／菊花。（1分）', m:2 },
+          { q:'(3) 東風夜放花千樹。（《青玉案・元夕》）', ans:'夜裏滿城花燈，好像春風（1分）把千萬棵樹的花吹開了。（1分）', m:2 }
+        ]
+      },
+      { id:'s_q3', num:'Q3', cat:'念奴嬌', title:'《念奴嬌》想起的人物、感慨與抒解', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 蘇軾遊赤壁時想起哪位人物？試摘錄有關詞句作答。（1分）', ans:'人道是、三國周郎赤壁。', alt:'遙想公瑾當年。', m:1 },
+          { type:'qa', label:'(2) 蘇軾因這位人物引起了甚麼感慨？他又怎樣抒解這種感慨？試綜合全文分析說明。（4分）',
+            points:['他從三國時的英雄人物周瑜的少年得志、氣宇軒昂，想到自己年華老去、功業未成，有所感慨。（2分）','對於自己的這些感慨，他取笑自己自作多情以作抒解，又想到人生如夢一場，世間只有江水和明月永恆不變，自己的各種失意也不用介懷了，於是向江上明月奉上一杯好酒，邀月共飲，以抒解感慨。（2分）'], m:4 }
+        ]
+      },
+      { id:'s_q4', num:'Q4', cat:'念奴嬌', title:'《念奴嬌》自嘲、自我開解與情懷抒述', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 蘇軾怎樣自嘲和自我開解？試摘錄有關詞句作答。（1分）', ans:'多情應笑我，早生華髮。人間如夢，一尊還酹江月。', m:1 },
+          { type:'qa', label:'(2) 蘇軾抒述了甚麼情懷？他又怎樣抒述這種情懷？試綜合全文分析說明。（4分）',
+            points:['蘇軾抒述了年華老去、功業未成的感慨，（1分）並以人生不過如一場夢境的感悟來自我開解。（1分）','蘇軾遊覽傳說為三國時赤壁之戰所在地的赤鼻磯，想到周瑜年青有為，大破曹軍立下不朽功業，自嘲多愁善感以至早生白髮。（1分）','接着，他在江上灑酒，邀月共飲，以人生如夢般短暫來自我開解。（1分）'], m:4 }
+        ]
+      },
+      { id:'s_q5', num:'Q5', cat:'念奴嬌', title:'《念奴嬌》周瑜外貌與才華填表', marks:4, type:'table',
+        prompt:'《念奴嬌・赤壁懷古》中蘇軾詠讚周瑜，他怎樣從外貌和才華兩方面描寫周瑜？試以自己的文句填寫下表。',
+        headers:['項目','內容'],
+        rows:[
+          [ { text:'外貌' }, { blank:'①', ans:'雄偉威武，英姿煥發，頭戴青絲帶頭巾，手執羽扇，一身儒將裝束。（2分）' } ],
+          [ { text:'才華' }, { blank:'②', ans:'周瑜於赤壁一戰中指揮軍隊，在談笑間便把曹操的戰船殲滅，從容取勝。（2分）' } ]
+        ]
+      },
+      { id:'s_q6', num:'Q6', cat:'念奴嬌', title:'《念奴嬌》「大江」比喻與「大江東去」感情', marks:2, type:'qa',
+        prompt:'蘇軾《念奴嬌・赤壁懷古》一詞中，「大江」比喻甚麼？又蘇軾以「大江東去」抒發甚麼感情？',
+        points:['(1)「大江」比喻：時間。（1分）','(2) 以「大江東去」抒發的感情：時光飛逝，年華老去。（1分）']
+      },
+      { id:'s_q7', num:'Q7', cat:'念奴嬌', title:'《念奴嬌》景色成功渲染古戰場氣氛', marks:4, type:'qa',
+        prompt:'後世讚賞《念奴嬌・赤壁懷古》中描寫的景色成功渲染出古戰場的氣氛，試用自己的文字分析說明。',
+        points:['作者先寫石，「亂石穿空」寫出陡峭崢嶸的石壁直插天空的險峻；（1分）','然後寫江中波濤，「拍岸」二字充分顯示了波濤的動感、氣勢和威力；（1分）','最後以「千堆雪」比喻浪花飛濺的景象，從「千堆」可知浪花極多，形容浪濤像雪白色，可知是巨大的浪濤；（1分）','作者形象具體地描寫這些景物，突出地勢險要，環境險峻，使人聯想到在此作戰的危險情況，成功渲染出古戰場的氣氛。（1分）']
+      },
+      { id:'s_q8', num:'Q8', cat:'聲聲慢', title:'《聲聲慢》秋天動植物景物抒情填表', marks:4, type:'table',
+        prompt:'李清照在《聲聲慢・秋情》藉描寫秋天的景物來抒發感情。試以自己的文句完成下表。',
+        headers:['類別','描寫內容','抒發感情'],
+        rows:[
+          [ { text:'動物' }, { blank:'①', ans:'看到天上雁兒飛過，叫詞人傷心起來，這些雁兒與詞人算是老相識了。（2分）' }, { text:'看見來自北方的雁飛過，想起自己難以返回北方故國和故鄉，感歎國破家亡。' } ],
+          [ { text:'植物' }, { text:'地上堆積着黃花，都憔悴枯損了，沒有甚麼可以採摘。' }, { blank:'②', ans:'以黃花自況，感歎自己年華老去，身世飄零。（2分）' } ]
+        ]
+      },
+      { id:'s_q9', num:'Q9', cat:'聲聲慢', title:'《聲聲慢》酒和風、梧桐和雨填表', marks:6, type:'table',
+        prompt:'試根據《聲聲慢・秋情》一詞的內容，填寫下表。',
+        headers:['景物（摘錄原文）','抒發的感情（以自己文句作答）'],
+        rows:[
+          [ { text:'酒和風：三杯兩盞淡酒，怎敵他晚來風急！' }, { blank:'①', ans:'作者圖借酒取暖，卻難以抵禦凜冽的秋風，有感歎年老無依之意；另一方面，作者圖借酒消愁，卻難以排遣滿腔愁緒。（2分）' } ],
+          [ { blank:'② 梧桐和雨', ans:'梧桐更兼細雨，到黃昏、點點滴滴（2分）' }, { blank:'③', ans:'作者描寫黃昏時細雨落在梧桐樹上，發出聲響，營造寂靜清冷的氣氛，使形單影隻的作者更顯淒涼。（2分）' } ]
+        ]
+      },
+      { id:'s_q10', num:'Q10', cat:'聲聲慢', title:'《聲聲慢》下片庭園景物氣氛與「怎一箇愁字了得」', marks:5, type:'qa',
+        prompt:'就《聲聲慢・秋情》下片，作者在庭園所見的景物營造了怎樣的氣氛？為甚麼有關景物使作者感到「怎一箇愁字了得」？',
+        points:['(1) 景物營造的氣氛：寫庭園黃花枯萎落滿一地、黃昏濕冷細雨打梧桐，（1分）兩種景物營造出了無生氣、淒冷寂寥的氣氛。（1分）','(2) 說明：看見黃花以黃花自況，聯想自己年華老去、因國破家亡而在異鄉飄零；（1分）時間難熬待到黃昏，雨落梧桐使作者更感淒涼，更突出孤苦無依之感；（1分）庭園景象勾起飄泊異鄉、國破家亡、喪失丈夫等種種愁緒難以排遣，因此說「怎一箇愁字了得」。（1分）']
+      },
+      { id:'s_q11', num:'Q11', cat:'聲聲慢', title:'《聲聲慢》七組疊字的情感效果與結構作用', marks:7, type:'qa',
+        prompt:'試根據《聲聲慢・秋情》中的詞句「尋尋覓覓，冷冷清清，悽悽慘慘戚戚」，回答：(1) 在情感表達方面營造了甚麼效果？（4分）(2) 在整首詞的結構上起甚麼作用？（3分）',
+        points:['(1)「尋尋覓覓」寫若有所失的空虛；（1分）「冷冷清清」寫尋而不獲、環境與內心俱冷清；（1分）「悽悽慘慘戚戚」藉音調轉折表達由失落轉為悽戚再轉為悲痛；（1分）三句由外而內，逐步加深表現作者內心的愁苦和沉痛。（1分）','(2) 結構作用：提綱挈領，統攝全首詞。（1分）總寫悽慘心情，上片接着寫乍暖還寒、晚風急寒和雁兒飛過，（1分）下片寫庭院菊花凋謝及黃昏雨打梧桐，都是鋪寫這種愁苦情緒。（1分）']
+      },
+      { id:'s_q12', num:'Q12', cat:'青玉案', title:'《青玉案》藉「那人」自喻結合時局分析', marks:4, type:'qa',
+        prompt:'有說辛棄疾藉《青玉案・元夕》中的「那人」自喻，試結合當時的時局分析說明。',
+        points:['當時南宋朝廷上下都沉醉於表面繁華的偏安環境，就像詞中所寫在熱鬧的元夕夜盛裝出遊的人；（2分）','而在燈火稀疏零落處的「那人」卻與眾不同，不從流俗，淡泊孤高，作者以此寄託自己不願趨炎附勢的心志，即使政治上屢遭挫折，但仍堅持理想。（2分）']
+      },
+      { id:'s_q13', num:'Q13', cat:'青玉案', title:'《青玉案》尋找「那人」經過摘錄與感情寄託', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 辛棄疾描述了他尋找「那人」的經過，試從文中摘錄有關句子。（2分）', ans:'眾裏尋他千百度，驀然迴首，那人卻在、燈火闌珊處。', m:2 },
+          { type:'qa', label:'(2) 辛棄疾如何藉着「那人」來寄託自己的感情？試加以說明。（3分）',
+            points:['辛棄疾寫自己在燈火闌珊處尋找的「那人」與眾不同：自甘寂寞、脫俗清高，（1分）','用意是以「那人」自喻，寄託自己的思想品德：（1分）','即使自己在政治上屢遭挫折，但仍然堅持理想，不願同流合污。（1分）'], m:3 }
+        ]
+      },
+      { id:'s_q14', num:'Q14', cat:'青玉案', title:'《青玉案》元夕比喻摘錄與熱鬧境況分析', marks:3, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 辛棄疾描寫元夕運用了哪些比喻？試摘錄有關詞句作答。（1分）', ans:'東風夜放花千樹，更吹落、星如雨。', m:1 },
+          { type:'qa', label:'(2) 辛棄疾如何運用這些比喻描寫元夕夜的熱鬧境況？試分析說明。（2分）',
+            points:['作者以花來借喻花燈，夜裏滿城花燈，好像是春風把千萬棵樹的花吹開了；（1分）','又以星來借喻煙火（燈火），形容滿天煙火（滿城燈火）像是春風吹落的繁星。（1分）'], m:2 }
+        ]
+      },
+      { id:'s_q15', num:'Q15', cat:'跨篇比較', title:'跨篇比較：杜甫《登樓》與蘇軾《念奴嬌》歷史人物及用意', marks:6, type:'qa',
+        prompt:'杜甫《登樓》和蘇軾《念奴嬌・赤壁懷古》分別提及哪些歷史人物？作者有甚麼用意？試分別說明。',
+        points:['(1)《登樓》：提到三國時蜀漢後主。（1分）作者以昏庸的後主死後還有祠廟供奉，暗諷當時在位的代宗同樣昏庸，使國家陷於內憂外患。（2分）','(2)《念奴嬌・赤壁懷古》：提到三國時吳國大將周瑜。（1分）作者以周瑜雄偉威武，英姿煥發，年青時已能建功立業，反襯自己年事漸高而功業未成，被貶黃州，仕途坎坷，抒發壯志未酬的感慨。（2分）']
+      },
+      { id:'s_q16', num:'Q16', cat:'跨篇比較', title:'比較填表：《聲聲慢・秋情》與《青玉案・元夕》環境與景物', marks:7, type:'table',
+        prompt:'李清照《聲聲慢・秋情》和辛棄疾《青玉案・元夕》分別描寫了怎樣的環境？試以自己的文句填寫下表。',
+        headers:['項目','《聲聲慢・秋情》','《青玉案・元夕》'],
+        rows:[
+          [ { text:'環境' }, { blank:'①', ans:'秋天黃昏冷清的環境（1分）' }, { text:'元夕的盛況' } ],
+          [ { text:'景物' }, { blank:'②', ans:'天氣乍暖還寒，晚上秋風急勁；（1分）天空有雁飛過；庭園中黃花凋落遍地，（1分）細雨打在梧桐樹上，發出點點滴滴的響聲。（1分）' }, { blank:'③', ans:'滿城張燈結綵，漫天煙火燦爛；（1分）常有豪華車馬經過，樂聲和燈舞徹夜不竭，（1分）婦女盛裝打扮、笑語盈盈。（1分）' } ]
+        ]
+      },
+      { id:'s_q17', num:'Q17', cat:'跨篇比較', title:'比較思辨：《聲聲慢》還是《青玉案》環境描寫更能突出主旨', marks:5, type:'qa',
+        prompt:'你認為《聲聲慢・秋情》還是《青玉案・元夕》所描寫的環境，更能突出作品的主旨？說說你的看法。',
+        stances:[
+          { name:'立場一：《聲聲慢・秋情》更能突出', text:'我認為《聲聲慢・秋情》描寫冷清的環境更能突出主旨。（1分）詞的開首用七組疊字總寫了作者悽慘的心情，其後描寫乍暖還寒的天氣、飛雁、黃花和黃昏時雨打梧桐的景象，進一步渲染氣氛，借景抒情，最後以「愁」字作結。（2分）全首詞氣氛連貫，抒發國破家亡後孤獨悽慘的心情。（1分）《青玉案・元夕》先寫熱鬧場面，最後才藉着描寫「那人」所在的燈火零落之處點出主旨，不及《聲聲慢・秋情》通篇的環境描寫均突出主旨。（1分）' },
+          { name:'立場二：《青玉案・元夕》更能突出', text:'我認為《青玉案・元夕》描寫的環境更能突出主旨。（1分）詞中大部分篇幅都是描寫元夕的熱鬧景象，在結尾才寫作者尋找的「那人」在冷清的「燈火闌珊處」，兩種環境形成鮮明的對照，（2分）熱鬧的景象反襯「那人」不慕繁華，品格高潔，作者以「那人」自喻，形象而具體地表現自己淡泊孤高的情操。（1分）《聲聲慢・秋情》藉描寫冷清的環境以抒發孤獨悽慘的心情，不及《青玉案・元夕》以反襯深刻地帶出主旨。（1分）' }
+        ]
+      },
+      { id:'s_q18', num:'Q18', cat:'跨篇比較', title:'跨篇啟發：《青玉案・元夕》與《岳陽樓記》的高尚情操', marks:3, type:'qa',
+        prompt:'《青玉案・元夕》和《岳陽樓記》均寄託了作者的高尚情操。試任擇其一，說明對你的啟發。',
+        stances:[
+          { name:'選擇一：《青玉案・元夕》', text:'《青玉案・元夕》的作者在詞中以遠離熱鬧之處的「那人」自喻，寄託自己不與世俗同流合污，淡泊清高的品德。（1分）我認為人經常要與別人合作，又難以掌握個人際遇，有時可能會為了達到目的或融入羣體而放下堅持。詞中寄託的情操，啟發了我在面對觸及道德底線的問題時，應學習辛棄疾的高尚情操，即使不獲大部分人理解，也不應事事妥協，寧可潔身自愛，也不應同流合污。（2分）' },
+          { name:'選擇二：《岳陽樓記》', text:'《岳陽樓記》寄託了作者像古仁人一樣，以天下為己任，不因外在環境和個人榮辱而改變抱負的高尚情操。（1分）我認為現今社會中，不少人都重視個人利益，希望得到較好的物質生活，而《岳陽樓記》中作者寄託的情操，啟發了我不應只着眼於個人利益，應更進一步考慮別人的需要，即使未必能做到和古仁人一樣偉大，也應該在力所能及之處幫助別人，如參與義務工作、關懷弱勢社羣、投身能幫助別人的行業等。（2分）' }
+        ]
+      }
+    ]
+  },
+  xiaoyao: {
+    cats: ['全部','字詞語譯','大瓠與不龜手藥','大樗狸狌犛牛','跨篇比較'],
+    items: [
+      { id:'x_q1', num:'Q1', cat:'字詞語譯', title:'字詞解釋', marks:5, type:'vocab',
+        subs:[
+          { q:'(1) 我樹之成而<span class="hl-ul">實</span>五石。（《逍遙遊》）', word:'實', ans:'容受／容納', m:1 },
+          { q:'(2) 今一朝而<span class="hl-ul">鬻</span>技百金。（《逍遙遊》）', word:'鬻', ans:'出售／賣', m:1 },
+          { q:'(3) 子<span class="hl-ul">獨</span>不見狸狌乎？（《逍遙遊》）', word:'獨', ans:'難道', m:1 },
+          { q:'(4) <span class="hl-ul">彷徨</span>乎無為其側。（《逍遙遊》）', word:'彷徨', ans:'徘徊／放任自得', m:1 },
+          { q:'(5) 不<span class="hl-ul">夭</span>斤斧，物無害者。（《逍遙遊》）', word:'夭', ans:'夭折／摧殘／受……摧殘', m:1 }
+        ]
+      },
+      { id:'x_q2', num:'Q2', cat:'字詞語譯', title:'白話語譯', marks:4, type:'trans',
+        subs:[
+          { q:'(1) 何不慮以為大樽而浮於江湖。（《逍遙遊》）', ans:'為甚麼不用繩結繫在腰間作為腰舟，（1分）浮游於水上。（1分）', m:2 },
+          { q:'(2) 其大本擁腫而不中繩墨。（《逍遙遊》）', ans:'它的樹幹上有很多贅瘤，（1分）不符合用作直的建材。（1分）', m:2 }
+        ]
+      },
+      { id:'x_q3', num:'Q3', cat:'大瓠與不龜手藥', title:'惠施認為大瓠無用的理據', marks:2, type:'qa',
+        prompt:'惠施認為大瓠無用，他有甚麼理據？試以自己的文句說明。',
+        points:['惠施指出大瓠的堅硬程度不足以承受水的重量，不能用來儲水；（1分）','剖開後大而平淺，容納不了多少東西，不能用來做勺子。（1分）']
+      },
+      { id:'x_q4', num:'Q4', cat:'大瓠與不龜手藥', title:'「不龜手之藥」客的用法與道理', marks:3, type:'qa',
+        prompt:'在《逍遙遊》（節錄）中，莊子以「不龜手之藥」的故事回應惠施的批評。故事中「客」怎樣運用不龜手之藥？（1分）莊子藉此說明甚麼道理？（2分）',
+        points:['(1)「客」運用不龜手之藥：助吳國在水戰中戰勝越國。（1分）','(2) 道理：要擺脫世俗觀念的局限，（1分）順應事物的本質才能發揮它的「大用」。（1分）']
+      },
+      { id:'x_q5', num:'Q5', cat:'大樗狸狌犛牛', title:'狸狌與犛牛對比填表', marks:8, type:'table',
+        prompt:'試根據《逍遙遊》（節錄）一文的內容，以自己的文句完成下表。',
+        headers:['事物','用處','結果','說明的道理'],
+        rows:[
+          [ { text:'狸狌' }, { text:'懂得彎着身軀埋伏，跳高躍下捕鼠。' }, { blank:'①', ans:'中機關陷阱而死（2分）' }, { blank:'②', ans:'世俗追求的「有用」會帶來禍患（2分）' } ],
+          [ { text:'犛牛' }, { blank:'③', ans:'身軀龐大，不會捉老鼠。（2分）' }, { text:'在山林中活下來' }, { blank:'④', ans:'「無用」能全身遠禍。（2分）' } ]
+        ]
+      },
+      { id:'x_q6', num:'Q6', cat:'大樗狸狌犛牛', title:'狸狌與犛牛的寫作手法與說理效果', marks:5, type:'qa',
+        prompt:'在《逍遙遊》（節錄）中，莊子把狸狌和犛牛放在一起解說，是運用了甚麼寫作手法？（1分）又這種手法如何加強說理效果？（4分）',
+        points:['(1) 寫作手法：對比。（1分）','(2) 說理效果：莊子以狸狌靈巧敏捷、能捕鼠，世俗看來「有用」，最後卻踏中捕獸機關而死；（1分）對比犛牛體形龐大、不會捕鼠，世俗看來「無用」，卻全身遠禍、可享天年。（1分）','以對比手法呈現兩者在世俗中「有用」和「無用」的差異，（1分）使世俗追求的「有用」會帶來禍端、「無用」反能全身遠禍的道理更具體、明確地呈現。（1分）']
+      },
+      { id:'x_q7', num:'Q7', cat:'大樗狸狌犛牛', title:'「無所可用，安所困苦哉？」不為世用的好處', marks:2, type:'qa',
+        prompt:'《逍遙遊》（節錄）文末，莊子說「無所可用，安所困苦哉？」試以自己的文句，說明不為世用的好處。',
+        points:['在世俗的標準中沒有用處，不被人所用，（1分）','便不會招致禍害，可以保身全性。（1分）']
+      },
+      { id:'x_q8', num:'Q8', cat:'大樗狸狌犛牛', title:'惠施直接描寫與間接描寫大樗「無用」', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 直接描寫（摘錄原文，1分）', ans:'其大本擁腫而不中繩墨，其小枝卷曲而不中規矩。', m:1 },
+          { type:'quote', label:'(2) 間接描寫（摘錄原文，1分）', ans:'立之塗，匠者不顧。', m:1 },
+          { type:'qa', label:'(3) 說明其效果（3分）', points:['先直接描寫大樗外表，指出主幹多贅瘤、小枝蜷縮彎曲，不能製器作建材，在世人眼中「無用」；（1分）','接着用間接描寫，寫工匠對大樗不屑一顧，從工匠行為反映大樗同樣「無用」，（1分）','進一步強調大樗在世人眼中毫無用處。（1分）'], m:3 }
+        ]
+      },
+      { id:'x_q9', num:'Q9', cat:'大樗狸狌犛牛', title:'惠施與莊子對大瓠、大樗看法填表', marks:6, type:'table',
+        prompt:'在《逍遙遊》（節錄）中，惠施和莊子對大瓠和大樗的用途看法不同，試以自己的文句完成下表。',
+        headers:['事物','惠施的看法','莊子的看法'],
+        rows:[
+          [ { text:'大瓠' }, { text:'質地不堅硬，盛水後不能提起來；剖開作為勺子，卻大而平淺，不能容納多少東西。' }, { blank:'①', ans:'綁在腰間作為腰舟，可讓人在水上浮游。（2分）' } ],
+          [ { text:'大樗' }, { blank:'②', ans:'樹幹上有贅瘤，不符合用作直的建材；樹枝彎曲，不能做圓形或方形的東西。（2分）' }, { blank:'③', ans:'種在寬曠而沒有東西的郊野，可讓人在樹旁徘徊，或在樹下逍遙自在地躺卧。（2分）' } ]
+        ]
+      },
+      { id:'x_q10', num:'Q10', cat:'大瓠與不龜手藥', title:'「蓬之心」含義與原因', marks:4, type:'qa',
+        prompt:'在《逍遙遊》（節錄）中，莊子說惠施「猶有蓬之心」。「蓬之心」指甚麼？（1分）為甚麼莊子有此想法？（3分）',
+        points:['(1)「蓬之心」：思路閉塞，不能通達事理。（1分）','(2) 說明：惠施看見大瓠，只想到用它來盛水或作勺子，這是世人一貫對瓠的看法；（1分）他看見大樗主幹多贅瘤、枝條彎曲，不合木器標準便認定無用，也是從世俗慣常角度思考。（1分）莊子認為惠施受世俗固有的思想觀念所限，不認識事物的「大用」，因此認為惠施「猶有蓬之心」。（1分）']
+      },
+      { id:'x_q11', num:'Q11', cat:'大樗狸狌犛牛', title:'思辨問答：「無用」對事物本身可能是「大用」', marks:4, type:'qa',
+        prompt:'莊子在《逍遙遊》（節錄）中指出人們眼中事物的「無用」，對事物本身可能是「大用」，你同意嗎？試舉生活例子，說明你的看法。',
+        stances:[
+          { name:'立場一：同意', text:'同意。人往往會因為世俗的成見，看不清事物本身的用處，因而認為它「無用」。（2分）例如有人擁有藝術天分，可是覺得這種才能無利可圖，因而鬱鬱不歡，認為自己「無用」，但沒有想到藝術不但可陶冶性情，更可用藝術品為其他人的生活增添美感，正是「大用」。（2分）' },
+          { name:'立場二：不同意', text:'不同意。長久以來，人對不同事物「有用」、「無用」的看法已有共識，強把「無用」說成「大用」只是詭辯。（2分）例如有人沒有一技之長，終日游手好閑，因為「無用」而得以不必花時間、精力工作，雖能養生，但他不能在短暫的人生中做有意義的事，只是浪費時間，絕不能說是有「大用」。（2分）' }
+        ]
+      },
+      { id:'x_q12', num:'Q12', cat:'大樗狸狌犛牛', title:'修辭手法與說理效果：「無所可用，安所困苦哉？」', marks:3, type:'qa',
+        prompt:'引文：「（大樗）不夭斤斧，物無害者。無所可用，安所困苦哉？」運用了甚麼修辭手法？（1分）如何加強說理效果？（2分）',
+        points:['(1) 修辭手法：反問。（1分）','(2) 說理效果：莊子沒有疑問卻故意以反問句「無所可用，安所困苦哉？」回應惠施，指出大樗因「無用」而不被砍伐、不受傷害，（1分）這樣能加強語氣，肯定世人眼中的「無用」實際為大用，令人不容置辯。（1分）']
+      },
+      { id:'x_q13', num:'Q13', cat:'大樗狸狌犛牛', title:'莊子反駁大樗無用結論摘錄＋寓言結合戰國背景', marks:5, type:'mixed',
+        parts:[
+          { type:'quote', label:'(1) 莊子反駁惠施認為大樗無用的觀點，最後他得出甚麼結論？試摘錄相關句子。（1分）', ans:'無所可用，安所困苦哉？', m:1 },
+          { type:'qa', label:'(2) 除了大樗外，莊子用甚麼寓言抒述這種看法？（1分）試結合他所處的時代背景，加以分析說明。（3分）',
+            points:['莊子以狸狌和犛牛的寓言抒述這種看法。（1分）','莊子身處紛亂的戰國時代，各國君主均招攬有識之士協助治國，但他們卻往往被君主利用甚至加害，如同寓言中的狸狌因身手敏捷，反而死於陷阱中；（1分）','相反，表面上無用、不被重視的人或事物，則可以避過災劫，（1分）就如身形龐大、但不能捉老鼠的犛牛，不被人所利用，便可以得享天年。（1分）'], m:4 }
+        ]
+      },
+      { id:'x_q14', num:'Q14', cat:'跨篇比較', title:'跨篇比較（×廉頗藺相如列傳）：為世所用會招致禍患', marks:4, type:'qa',
+        prompt:'莊子認為為世所用會招致禍患。試以《廉頗藺相如列傳》（節錄）提及的其中一位歷史人物為例，說明莊子這個看法。',
+        points:['藺相如因有談判、外交才能獲繆賢推薦，代表趙國出使秦國，又陪同趙王出席澠池之會，（1分）','這兩次外交場合都十分凶險，秦國官員有意拘留或殺害藺相如，很有可能損害人身安全；（1分）','他又因功獲封為上卿，招致廉頗妒忌，因而要處處忍讓和躲避。（1分）','如果藺相如沒有突出的才能，不必為趙王辦事，便不會置身險境，能保身全性。（1分）']
+      },
+      { id:'x_q15', num:'Q15', cat:'跨篇比較', title:'跨篇比較（×始得西山宴遊記）：以莊子「大用」分析柳宗元遭遇', marks:4, type:'qa',
+        prompt:'《始得西山宴遊記》中，柳宗元提及被貶至永州的感受。若根據《逍遙遊》（節錄）中莊子對「大用」的看法，應怎樣分析柳宗元的遭遇？',
+        points:['在《逍遙遊》（節錄）中，莊子指出為俗世所用的事物會招致禍患，無所可用的事物才得以保身全性，以「無用之用」為「大用」。（1分）','因此柳宗元雖然被貶永州，以世俗標準來看不獲朝廷重用，但正因如此，他才得以遠離禍患，（1分）','雖然在俗世中「無用」，但可以在公務之餘遊山玩水，舒展身心，修養自身的性情，（1分）','創作出許多傳頌千古的作品，發揮「大用」。（1分）']
+      },
+      { id:'x_q16', num:'Q16', cat:'跨篇比較', title:'跨篇比較填表（×勸學）：《逍遙遊》與《勸學》比喻說理', marks:6, type:'table',
+        prompt:'《逍遙遊》（節錄）和《勸學》（節錄）兩文均善用比喻來說明道理。試在兩文中各舉一例，並以自己的文句完成下表。',
+        headers:['篇章','例子','說明的道理'],
+        rows:[
+          [ { text:'《逍遙遊》（節錄）' }, { text:'大樗' }, { text:'在世俗的眼光中不合乎標準，被視為「無用」，能不受傷害，保存本性和生命。' } ],
+          [ { text:'《逍遙遊》（節錄）' }, { blank:'①', ans:'狸狌／犛牛（1分）' }, { blank:'②', ans:'在世俗的眼光中「有用」會使人招來殺身之禍，無用卻能保存本性和生命。（2分）' } ],
+          [ { text:'《勸學》（節錄）' }, { blank:'③', ans:'木材／刀劍／登高博見／登高招手／順風呼叫／乘車船（1分）' }, { blank:'④', ans:'經過後天學習，可以提高自己的能力。／借助學習可以修養自己的品德。（2分）' } ]
+        ]
+      },
+      { id:'x_q17', num:'Q17', cat:'跨篇比較', title:'跨篇思辨（×勸學）：「無用之用」vs「學不可以已」', marks:4, type:'qa',
+        prompt:'《逍遙遊》（節錄）帶出「無用之用」的觀點，《勸學》（節錄）則帶出「學不可以已」的觀點。你認為哪一個觀點較適用於現今香港中學生？試說說你的看法。',
+        stances:[
+          { name:'立場一：《勸學》「學不可以已」較適用', text:'我認為《勸學》（節錄）中「學不可以已」的觀點較適用於現今香港中學生。（1分）中學生如想取得優秀的成績、升讀心儀的大學或投身理想的職業，都需要不斷學習，使自己的智慧增長、避免犯錯，才能達到目標。（2分）相反，如果抱持《逍遙遊》（節錄）中「無用之用」的觀點，希望保身存性，不僅難以達到上述的目標，而且在現今香港社會，要擺脫世俗的標準來生活，實在非常困難，勉強為之，只會使自己難以融入社會。（1分）' },
+          { name:'立場二：《逍遙遊》「無用之用」較適用', text:'我認為《逍遙遊》中「無用之用」的觀點較適用於現今香港中學生。（1分）香港現今的中學生要承受很大的壓力，如能抱持《逍遙遊》（節錄）中「無用之用」的觀點，不追求世俗所謂「有用」的標準，懂得欣賞自己的優點，保存本性，不僅有助他們面對壓力，而且日後如果有機會讓他們發揮所長（大用），更可能創出一番成就。（2分）相反，如果抱持《勸學》（節錄）中「學不可以已」的觀點，無止境地學習和追求知識，可能會使學生百上加斤，承受難以負荷的沉重壓力。（1分）' }
+        ]
+      }
+    ]
+  }
+};
+
+// 跨篇聯動：在「三・始得西山宴遊記」顯示逍遙遊 Q15，在「四・岳陽樓記」顯示宋詞 Q18
+SPECIAL_BANK.xishan = {
+  cats: ['全部','跨篇聯動'],
+  items: [ { ...SPECIAL_BANK.xiaoyao.items[14], id:'xishan_link_q15', num:'跨篇・Q15', cat:'跨篇聯動' } ]
+};
+SPECIAL_BANK.yueyang = {
+  cats: ['全部','跨篇聯動'],
+  items: [ { ...SPECIAL_BANK.song.items[17], id:'yueyang_link_q18', num:'跨篇・Q18', cat:'跨篇聯動' } ]
+};
+
+/* ==========================================================================
+   7. 文言基礎闖關 & 結構專題資料
+   ========================================================================== */
+const BASICS_DB = {
+  ren:     { reorder: { q:'還原賓語前置句（《論君子》）：「君子不憂不懼，不病人之不己知也。」', parts:['不病','人之','不己知','也'], ans:'不病人之不己知也', tip:'「不己知」即「不知己」，否定句中代詞賓語前置。' }, poly:[['去','離開（君子去仁）','擺脫（不以其道得之，不去也）'],['事','侍奉（生，事之以禮）','實踐（請事斯語矣）']] },
+  fish:    { reorder: { q:'還原判斷句式：「魚，我所欲也，熊掌，亦我所欲也。」', parts:['二者','不可','得兼','舍魚而取熊掌者也'], ans:'二者不可得兼舍魚而取熊掌者也', tip:'「……者也」表肯定判斷。' }, poly:[['得','取得（故不為苟得也）','通「德」，感激（所識窮乏者得我與）'],['辟','通「避」，躲避（患有所不辟）','法度／機關（中於機辟）']] },
+  xishan:  { reorder: { q:'還原倒裝句：「然後知吾嚮之未始遊，遊於是乎始。」', parts:['然後知','吾嚮之','未始遊','遊於是乎始'], ans:'然後知吾嚮之未始遊遊於是乎始', tip:'「於是乎始」為狀語後置／強調結構。' }, poly:[['窮','走到盡頭（窮迴溪）','盡頭（不知其所窮）'],['異','奇異的（異態）','認為奇異（始指異之）']] },
+  yueyang: { reorder: { q:'還原賓語前置句（《岳陽樓記》末句）：', parts:['微斯人','吾','誰與','歸'], ans:'微斯人吾誰與歸', tip:'「吾誰與歸」即「吾與誰歸」，疑問代詞作介詞賓語前置。' }, poly:[['景','日光（春和景明）','景色（現代義）'],['微','如果沒有（微斯人）','細微（幾諫）']] },
+  tang:    { reorder: { q:'還原《山居秋暝》倒裝名句：', parts:['竹喧','歸','浣女','蓮動下漁舟'], ans:'竹喧歸浣女蓮動下漁舟', tip:'正常語序為「竹喧浣女歸，蓮動漁舟下」，倒裝以合平仄並先聲奪人。' }, poly:[['將','和、與（暫伴月將影）','統率（吳王使之將）'],['還','仍、尚且（可憐後主還祠廟）','又（乍暖還寒）']] },
+  song:    { reorder: { q:'還原《念奴嬌》倒裝句：', parts:['故國','神遊','多情應笑我','早生華髮'], ans:'故國神遊多情應笑我早生華髮', tip:'「故國神遊」即「神遊故國」，「多情應笑我」即「應笑我多情」。' }, poly:[['去','流去（大江東去）','走過（笑語盈盈暗香去）'],['華','花白（早生華髮）','繁華（現代義）']] },
+  xiaoyao: { reorder: { q:'還原《逍遙遊》末句反問：', parts:['不夭斤斧','物無害者','無所可用','安所困苦哉'], ans:'不夭斤斧物無害者無所可用安所困苦哉', tip:'反問句加強語氣，肯定「無用之大用」。' }, poly:[['樹','種植（我樹之成）','樹木（吾有大樹）'],['說','游說（以說吳王）','說話（現代義）']] }
+};
+
+/* ==========================================================================
+   8. 全域狀態與用戶草稿／錯題本儲存
+   ========================================================================== */
+const APP_KEY = 'dse_hub_state_v2';
+let appState = safeStore.get(APP_KEY, {
+  theme: 'tang',
+  mode: 'dse',
+  fsrsTab: 'review',
+  dseTab: 'special',
+  mixAllCards: false,
+  specialCat: '全部',
+  drafts: {},
+  doneIds: {},
+  wrongBook: []
+});
+function saveApp() { safeStore.set(APP_KEY, appState); }
+
+let currentQueue = [];
+let currentCardIdx = 0;
+let isFlipped = false;
+let undoStack = [];
+let quizState = null;
+
+/* ==========================================================================
+   9. 主題切換與頂部渲染
+   ========================================================================== */
+function applyTheme(themeId) {
+  const t = THEMES.find(x => x.id === themeId) || THEMES[0];
+  appState.theme = t.id;
+  appState.specialCat = '全部';
+  saveApp();
+  document.documentElement.style.setProperty('--accent', t.accent);
+  document.documentElement.style.setProperty('--accent-soft', t.soft);
+  document.documentElement.style.setProperty('--accent-dark', t.dark);
+
+  document.getElementById('heroTitle').textContent = t.label;
+  const cardCount = ALL_CARDS.filter(c => c.theme === t.id).length;
+  const schoolCount = (SCHOOL_EXAMS[t.id] || []).length;
+  const specCount = (SPECIAL_BANK[t.id]?.items || []).length;
+  document.getElementById('heroSub').textContent = `${t.author} ｜ 注釋卡 ${cardCount} 張 ｜ 校內評估 ${schoolCount} 題` + (specCount ? ` ｜ DSE 專項 ${specCount} 題` : '');
+
+  renderTopPills();
+  renderSubtabs();
+  renderStage();
+}
+
+function renderTopPills() {
+  const wrap = document.getElementById('themePills');
+  wrap.innerHTML = THEMES.map(t => `<button class="pill ${t.id === appState.theme ? 'active' : ''}" data-theme="${t.id}">${t.label}</button>`).join('');
+  wrap.querySelectorAll('.pill').forEach(b => b.onclick = () => applyTheme(b.dataset.theme));
+}
+
+function renderSubtabs() {
+  const wrap = document.getElementById('subtabs');
+  document.getElementById('modeFSRS').classList.toggle('active', appState.mode === 'fsrs');
+  document.getElementById('modeDSE').classList.toggle('active', appState.mode === 'dse');
+
+  if (appState.mode === 'fsrs') {
+    const tabs = [
+      ['review','🎴 FSRS 複習佇列'],
+      ['browse','📑 注釋總覽與遮蓋自測'],
+      ['mcq','✅ 選擇題小測'],
+      ['dash','📊 FSRS 儀表板與設定']
+    ];
+    wrap.innerHTML = tabs.map(([id, label]) => `<button class="subtab ${appState.fsrsTab === id ? 'active' : ''}" data-tab="${id}">${label}</button>`).join('');
+    wrap.querySelectorAll('.subtab').forEach(b => b.onclick = () => { appState.fsrsTab = b.dataset.tab; saveApp(); renderSubtabs(); renderStage(); });
+  } else {
+    const hasSpec = !!(SPECIAL_BANK[appState.theme]?.items?.length);
+    const tabs = [
+      ['nav','🧭 備試導航'],
+      ['basics','🔤 文言基礎闖關'],
+      ['struct','🗺️ 結構景情與專題'],
+      ['qa','✍️ 問答與思辨實戰'],
+      ['school',`🏫 校內評估真題 (${(SCHOOL_EXAMS[appState.theme]||[]).length})`],
+      ...(hasSpec ? [['special',`📘 DSE 專項題庫 (${SPECIAL_BANK[appState.theme].items.length}) <span class="badge-new">NEW</span>`]] : []),
+      ['mock','⏱️ 模擬小測與錯題本']
+    ];
+    if (!tabs.some(x => x[0] === appState.dseTab)) appState.dseTab = 'nav';
+    wrap.innerHTML = tabs.map(([id, label]) => `<button class="subtab ${appState.dseTab === id ? 'active' : ''}" data-tab="${id}">${label}</button>`).join('');
+    wrap.querySelectorAll('.subtab').forEach(b => b.onclick = () => { appState.dseTab = b.dataset.tab; saveApp(); renderSubtabs(); renderStage(); });
+  }
+}
+
+function renderStage() {
+  const stage = document.getElementById('mainStage');
+  if (appState.mode === 'fsrs') {
+    if (appState.fsrsTab === 'review') renderFSRSReview(stage);
+    else if (appState.fsrsTab === 'browse') renderFSRSBrowse(stage);
+    else if (appState.fsrsTab === 'mcq') renderFSRSMCQ(stage);
+    else renderFSRSDash(stage);
+  } else {
+    if (appState.dseTab === 'nav') renderDSENav(stage);
+    else if (appState.dseTab === 'basics') renderDSEBasics(stage);
+    else if (appState.dseTab === 'struct') renderDSEStruct(stage);
+    else if (appState.dseTab === 'qa') renderDSEQA(stage);
+    else if (appState.dseTab === 'school') renderDSESchool(stage);
+    else if (appState.dseTab === 'special') renderDSESpecial(stage);
+    else renderDSEMock(stage);
+  }
+}
+
+/* ==========================================================================
+   10. 模組一：FSRS-4.5 注釋記憶卡 (4 子頁籤)
+   ========================================================================== */
+function buildQueue() {
+  const pool = appState.mixAllCards ? ALL_CARDS : ALL_CARDS.filter(c => c.theme === appState.theme);
+  const now = Date.now();
+  const due = pool.filter(c => getCardState(c.id).due <= now);
+  currentQueue = due.length ? due : pool.slice(0, 15);
+  currentCardIdx = 0;
+  isFlipped = false;
+}
+
+function renderFSRSReview(stage) {
+  buildQueue();
+  const pool = appState.mixAllCards ? ALL_CARDS : ALL_CARDS.filter(c => c.theme === appState.theme);
+  const now = Date.now();
+  const dueCount = pool.filter(c => getCardState(c.id).due <= now).length;
+  const card = currentQueue[currentCardIdx];
+  const st = card ? getCardState(card.id) : null;
+  const elapsed = st && st.last ? Math.max(0.01, (now - st.last) / 86400000) : 0;
+  const rPct = st && st.s ? Math.round(calcR(elapsed, st.s) * 100) : 0;
+
+  stage.innerHTML = `
+    <div class="fc-wrap">
+      <div class="flex-between mb-8">
+        <div class="flex-gap">
+          <label class="tag" style="cursor:pointer;"><input type="checkbox" id="mixToggle" ${appState.mixAllCards ? 'checked' : ''}> 全七篇 288 卡混合複習</label>
+          <span class="tag tag-accent">待複習：${dueCount} / ${pool.length}</span>
+        </div>
+        <div class="flex-gap">
+          <button class="btn btn-sm" id="undoBtn" ${undoStack.length ? '' : 'disabled'}>↩ 撤銷 (Z)</button>
+        </div>
+      </div>
+      ${card ? `
+      <div class="fc-scene" id="fcScene">
+        <div class="fc-card ${isFlipped ? 'flipped' : ''}" id="fcCard">
+          <div class="fc-face fc-front">
+            <div class="flex-between">
+              <span class="tag">${esc(card.textTitle)} #${card.num}</span>
+              <span class="tag">S:${st.s.toFixed(1)} ｜ D:${st.d.toFixed(1)} ｜ R:${rPct}%</span>
+            </div>
+            <div>
+              <div class="fc-term">${esc(card.term)}</div>
+              <div class="fc-ctx">「${esc(card.ctx)}」</div>
+            </div>
+            <div class="text-muted" style="text-align:center;">點擊卡片或按 <b>Space</b> 翻面檢視注釋與粵音</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="flex-between">
+              <span class="tag tag-accent">${esc(card.term)} <span class="yue">${esc(card.yue)}</span></span>
+              <span class="tag">${st.state}</span>
+            </div>
+            <div>
+              <div class="fc-def">${card.def}</div>
+              <div class="fc-ctx">原文語境：${esc(card.ctx)}</div>
+            </div>
+            <div class="text-muted" style="text-align:center;">請按 <b>1-4</b> 或點擊下方按鈕評分</div>
+          </div>
+        </div>
+      </div>
+      <div class="rating-grid" id="ratingGrid">
+        ${[1,2,3,4].map((g, i) => {
+          const names = ['重來 (1)','困難 (2)','良好 (3)','簡單 (4)'];
+          const p = previewSchedule(card.id, g);
+          return `<button class="rate-btn rate-${g}" data-g="${g}"><span>${names[i]}</span><span class="rate-sub">${p.label}</span></button>`;
+        }).join('')}
+      </div>` : `<div class="card" style="text-align:center;">🎉 本輪複習完成！</div>`}
+    </div>`;
+
+  const mix = document.getElementById('mixToggle');
+  if (mix) mix.onchange = () => { appState.mixAllCards = mix.checked; saveApp(); renderFSRSReview(stage); };
+  const scene = document.getElementById('fcScene');
+  if (scene) scene.onclick = () => { isFlipped = !isFlipped; document.getElementById('fcCard').classList.toggle('flipped', isFlipped); };
+  const undoBtn = document.getElementById('undoBtn');
+  if (undoBtn) undoBtn.onclick = () => {
+    if (!undoStack.length) return;
+    const prev = undoStack.pop();
+    fsrsData.cards[prev.id] = prev.st;
+    saveFSRS();
+    showToast('已撤銷上一次評分');
+    renderFSRSReview(stage);
+  };
+  stage.querySelectorAll('.rate-btn').forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    rateCurrentCard(Number(b.dataset.g));
+  });
+}
+
+function rateCurrentCard(grade) {
+  const card = currentQueue[currentCardIdx];
+  if (!card) return;
+  undoStack.push({ id: card.id, st: { ...getCardState(card.id) } });
+  const res = previewSchedule(card.id, grade);
+  res.state.last = Date.now();
+  fsrsData.cards[card.id] = res.state;
+  saveFSRS();
+  renderFSRSReview(document.getElementById('mainStage'));
+}
+
+function renderFSRSBrowse(stage) {
+  const pool = appState.mixAllCards ? ALL_CARDS : ALL_CARDS.filter(c => c.theme === appState.theme);
+  stage.innerHTML = `
+    <div class="card">
+      <div class="flex-between mb-8">
+        <input type="text" class="input-box" id="browseSearch" placeholder="搜尋詞語、釋義或粵音..." style="max-width:340px;">
+        <div class="flex-gap">
+          <button class="btn btn-soft btn-sm" id="maskAllBtn">👁️ 一鍵遮蓋／顯示全部釋義</button>
+          <span class="tag">共 ${pool.length} 張</span>
+        </div>
+      </div>
+      <div id="browseList"></div>
+    </div>`;
+  let masked = false;
+  const renderList = (q = '') => {
+    const kw = q.trim().toLowerCase();
+    const list = pool.filter(c => !kw || c.term.toLowerCase().includes(kw) || c.yue.toLowerCase().includes(kw) || c.def.toLowerCase().includes(kw));
+    const now = Date.now();
+    document.getElementById('browseList').innerHTML = list.map(c => {
+      const st = getCardState(c.id);
+      const r = st.s ? Math.round(calcR(Math.max(0.01,(now - (st.last||now))/86400000), st.s)*100) : 0;
+      return `<div class="note-list-item flex-between">
+        <div style="flex:1;">
+          <b>${esc(c.term)}</b><span class="yue">${esc(c.yue)}</span>
+          <span class="tag" style="margin-left:6px;">${esc(c.textTitle)}</span>
+          <div class="mt-8 ${masked ? 'mask-blur' : ''}" onclick="this.classList.toggle('revealed')">${c.def} <span class="text-muted">（${esc(c.ctx)}）</span></div>
+        </div>
+        <div style="width:90px;text-align:right;">
+          <div class="text-muted" style="font-size:0.75rem;">保留率 ${r}%</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${r}%"></div></div>
+        </div>
+      </div>`;
+    }).join('');
+  };
+  renderList();
+  document.getElementById('browseSearch').oninput = e => renderList(e.target.value);
+  document.getElementById('maskAllBtn').onclick = () => { masked = !masked; renderList(document.getElementById('browseSearch').value); };
+}
+
+function renderFSRSMCQ(stage) {
+  const pool = appState.mixAllCards ? ALL_CARDS : ALL_CARDS.filter(c => c.theme === appState.theme);
+  if (!quizState) {
+    stage.innerHTML = `<div class="card" style="text-align:center;padding:30px;">
+      <div class="card-title" style="justify-content:center;">✅ 注釋選擇題小測</div>
+      <p class="text-muted mb-8">從當前詞庫（${pool.length} 張）隨機抽題，答錯自動記錄，結算後可一鍵同步至 FSRS「重來」。</p>
+      <div class="flex-gap" style="justify-content:center;">
+        <button class="btn btn-primary" id="start10">開始 10 題小測</button>
+        <button class="btn btn-soft" id="start20">開始 20 題小測</button>
+      </div>
+    </div>`;
+    document.getElementById('start10').onclick = () => startMCQ(pool, 10);
+    document.getElementById('start20').onclick = () => startMCQ(pool, 20);
+    return;
+  }
+  if (quizState.idx >= quizState.qs.length) {
+    const score = quizState.qs.length - quizState.wrongs.length;
+    stage.innerHTML = `<div class="card" style="text-align:center;">
+      <div class="card-title" style="justify-content:center;">🎯 小測結算：${score} / ${quizState.qs.length}</div>
+      ${quizState.wrongs.length ? `<div class="mt-8"><button class="btn btn-primary" id="syncWrongBtn">將 ${quizState.wrongs.length} 題錯題標記為 FSRS「重來」</button></div>` : '<p class="tag tag-ok mt-8">全對！太厲害了！</p>'}
+      <div class="mt-12"><button class="btn" id="resetMCQ">再測一次</button></div>
+    </div>`;
+    const sync = document.getElementById('syncWrongBtn');
+    if (sync) sync.onclick = () => {
+      quizState.wrongs.forEach(id => { fsrsData.cards[id] = { ...getCardState(id), due: 0, state: 'relearning' }; });
+      saveFSRS(); showToast('已將錯題同步至 FSRS 重來佇列！');
+    };
+    document.getElementById('resetMCQ').onclick = () => { quizState = null; renderFSRSMCQ(stage); };
+    return;
+  }
+  const q = quizState.qs[quizState.idx];
+  stage.innerHTML = `<div class="card">
+    <div class="flex-between mb-8"><span class="tag">第 ${quizState.idx + 1} / ${quizState.qs.length} 題</span><span class="tag">${esc(q.card.textTitle)}</span></div>
+    <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;margin:10px 0;">「${esc(q.card.ctx)}」中的「<span class="hl-red">${esc(q.card.term)}</span>」意思是？</div>
+    <div class="grid-2 mt-12">
+      ${q.opts.map((o, i) => `<button class="btn" style="justify-content:flex-start;padding:12px;text-align:left;" data-i="${i}">${String.fromCharCode(65+i)}. ${o.def}</button>`).join('')}
+    </div>
+  </div>`;
+  stage.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+    const picked = q.opts[Number(b.dataset.i)];
+    if (picked.id !== q.card.id) { quizState.wrongs.push(q.card.id); showToast('答錯了！已記錄至錯題'); }
+    else showToast('答對了！');
+    quizState.idx++;
+    renderFSRSMCQ(stage);
+  });
+}
+
+function startMCQ(pool, count) {
+  const shuf = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
+  const qs = shuf.map(card => {
+    const others = ALL_CARDS.filter(x => x.id !== card.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [card, ...others].sort(() => Math.random() - 0.5);
+    return { card, opts };
+  });
+  quizState = { qs, idx: 0, wrongs: [] };
+  renderFSRSMCQ(document.getElementById('mainStage'));
+}
+
+function renderFSRSDash(stage) {
+  const now = Date.now();
+  const days14 = Array.from({ length: 14 }, (_, i) => {
+    const start = now + i * 86400000;
+    const end = start + 86400000;
+    return ALL_CARDS.filter(c => { const d = getCardState(c.id).due; return i === 0 ? d <= end : (d > start && d <= end); }).length;
+  });
+  const maxD = Math.max(5, ...days14);
+  const bars = days14.map((v, i) => {
+    const h = Math.round((v / maxD) * 90);
+    return `<g transform="translate(${i * 34 + 12}, 100)">
+      <rect x="0" y="${-h}" width="22" height="${h}" rx="4" fill="var(--accent)" opacity="${i===0?1:0.72}"></rect>
+      <text x="11" y="14" text-anchor="middle" font-size="10" fill="var(--ink-muted)">+${i}d</text>
+      <text x="11" y="${-h-4}" text-anchor="middle" font-size="9" fill="var(--ink)">${v}</text>
+    </g>`;
+  }).join('');
+
+  const curvePts = Array.from({ length: 31 }, (_, t) => {
+    const r = calcR(t, 5);
+    return `${t * 14 + 20},${105 - r * 90}`;
+  }).join(' ');
+
+  const masteryHtml = THEMES.map(t => {
+    const cards = ALL_CARDS.filter(c => c.theme === t.id);
+    const learned = cards.filter(c => getCardState(c.id).reps > 0).length;
+    const pct = Math.round((learned / cards.length) * 100);
+    return `<div class="mb-8">
+      <div class="flex-between" style="font-size:0.84rem;"><span>${t.label}</span><span>${learned}/${cards.length} (${pct}%)</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${t.accent}"></div></div>
+    </div>`;
+  }).join('');
+
+  stage.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">📅 未來 14 天複習負載</div>
+        <svg viewBox="0 0 500 122" style="width:100%;height:auto;">${bars}</svg>
+      </div>
+      <div class="card">
+        <div class="card-title">📈 FSRS-4.5 冪次遺忘曲線 (S=5天)</div>
+        <svg viewBox="0 0 460 122" style="width:100%;height:auto;">
+          <line x1="20" y1="15" x2="20" y2="105" stroke="var(--border)"/>
+          <line x1="20" y1="105" x2="445" y2="105" stroke="var(--border)"/>
+          <polyline fill="none" stroke="var(--accent)" stroke-width="3" points="${curvePts}"/>
+          <text x="24" y="25" font-size="10" fill="var(--ink-muted)">100%</text>
+          <text x="400" y="118" font-size="10" fill="var(--ink-muted)">30天</text>
+        </svg>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">🏆 七大篇目掌握度（全庫 288 張）</div>
+        ${masteryHtml}
+      </div>
+      <div class="card">
+        <div class="card-title">⚙️ FSRS-4.5 演算法設定與備份</div>
+        <div class="mb-8">
+          <label class="text-muted">目標保留率：<b id="retVal">${Math.round(fsrsData.settings.retention*100)}%</b></label>
+          <input type="range" min="75" max="97" value="${Math.round(fsrsData.settings.retention*100)}" id="retSlider" style="width:100%;">
+        </div>
+        <div class="mb-8 flex-between">
+          <label class="text-muted">DSE 考試日期（自動計算最大間隔 ${getMaxInterval()} 天）：</label>
+          <input type="date" class="input-box" id="dseDateIn" value="${fsrsData.settings.dseDate}" style="width:auto;">
+        </div>
+        <div class="mb-8">
+          <label style="font-size:0.86rem;cursor:pointer;"><input type="checkbox" id="jumpToggle" ${fsrsData.settings.jumpDays?'checked':''}> 考前直跳天數模式（跳過 1m/6m/10m 學習步驟）</label>
+        </div>
+        <div class="mb-8">
+          <label class="text-muted">17 權重參數（逗號分隔）：</label>
+          <input type="text" class="input-box" id="wInput" value="${fsrsData.settings.w.join(',')}">
+        </div>
+        <div class="flex-gap">
+          <button class="btn btn-primary btn-sm" id="saveSetBtn">儲存設定</button>
+          <button class="btn btn-sm" id="exportBtn">匯出 JSON</button>
+          <button class="btn btn-sm" id="importBtn">匯入 JSON</button>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('retSlider').oninput = e => document.getElementById('retVal').textContent = e.target.value + '%';
+  document.getElementById('saveSetBtn').onclick = () => {
+    fsrsData.settings.retention = Number(document.getElementById('retSlider').value) / 100;
+    fsrsData.settings.dseDate = document.getElementById('dseDateIn').value;
+    fsrsData.settings.jumpDays = document.getElementById('jumpToggle').checked;
+    const ws = document.getElementById('wInput').value.split(',').map(Number);
+    if (ws.length === 17 && ws.every(n => !isNaN(n))) fsrsData.settings.w = ws;
+    saveFSRS(); showToast('FSRS 設定已儲存'); renderFSRSDash(stage);
+  };
+  document.getElementById('exportBtn').onclick = () => {
+    const str = JSON.stringify({ fsrsData, appState });
+    const ta = document.createElement('textarea'); ta.value = str; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('備份 JSON 已複製到剪貼簿！'); } catch(e) { showToast('複製失敗'); }
+    document.body.removeChild(ta);
+  };
+  document.getElementById('importBtn').onclick = () => {
+    const raw = window.prompt ? null : null; // 禁用 prompt/alert，改用下方輸入框
+    let box = document.getElementById('importBox');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'importBox'; box.className = 'mt-8';
+      box.innerHTML = `<textarea class="textarea-box" id="importTa" placeholder="貼上先前匯出的 JSON 備份..."></textarea><button class="btn btn-primary btn-sm mt-8" id="doImport">確認匯入</button>`;
+      stage.querySelector('.card:last-child').appendChild(box);
+      document.getElementById('doImport').onclick = () => {
+        try {
+          const obj = JSON.parse(document.getElementById('importTa').value);
+          if (obj.fsrsData) { fsrsData = obj.fsrsData; saveFSRS(); }
+          if (obj.appState) { appState = obj.appState; saveApp(); }
+          showToast('備份匯入成功！'); renderFSRSDash(stage);
+        } catch(e) { showToast('JSON 格式無效'); }
+      };
+    }
+  };
+}
+
+/* ==========================================================================
+   11. 模組二：DSE 題型實戰 (7 子分頁)
+   ========================================================================== */
+function renderDSENav(stage) {
+  const t = THEMES.find(x => x.id === appState.theme);
+  stage.innerHTML = `
+    <div class="grid-3">
+      <div class="card"><div class="card-title">📜 作者與背景</div><p>${t.nav.bg}</p></div>
+      <div class="card"><div class="card-title">🔥 歷屆考評熱點</div><p>${t.nav.hot}</p></div>
+      <div class="card"><div class="card-title">🧭 答題萬能框架</div><p>${t.nav.frame}</p></div>
+    </div>`;
+}
+
+function renderDSEBasics(stage) {
+  const b = BASICS_DB[appState.theme];
+  const shuffled = [...b.reorder.parts].sort(() => Math.random() - 0.5);
+  stage.innerHTML = `
+    <div class="card">
+      <div class="card-title">🧩 文言句式點擊重排</div>
+      <p class="mb-8">${b.reorder.q}</p>
+      <div class="flex-gap mb-8" id="reorderPool">${shuffled.map(p => `<button class="btn btn-soft" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+      <div class="card" style="background:var(--surface-alt);min-height:52px;" id="reorderOut"><span class="text-muted">點擊上方字塊排列句子...</span></div>
+      <div class="flex-gap">
+        <button class="btn btn-primary btn-sm" id="checkReorder">核對句式</button>
+        <button class="btn btn-sm" id="resetReorder">重設</button>
+      </div>
+      <div id="reorderRes" class="mt-8"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">🔤 重點一詞多義遮蓋自測（點擊揭曉）</div>
+      <table class="dse-table">
+        <tr><th>字詞</th><th>義項一</th><th>義項二</th></tr>
+        ${b.poly.map(r => `<tr><td><b>${r[0]}</b></td><td class="mask-blur" onclick="this.classList.toggle('revealed')">${r[1]}</td><td class="mask-blur" onclick="this.classList.toggle('revealed')">${r[2]}</td></tr>`).join('')}
+      </table>
+    </div>`;
+  let picked = [];
+  const updateOut = () => {
+    document.getElementById('reorderOut').innerHTML = picked.length ? picked.map(x => `<span class="tag tag-accent" style="margin-right:6px;font-size:0.95rem;">${esc(x)}</span>`).join('') : '<span class="text-muted">點擊上方字塊排列句子...</span>';
+  };
+  stage.querySelectorAll('#reorderPool button').forEach(btn => btn.onclick = () => {
+    if (btn.disabled) return;
+    btn.disabled = true; btn.style.opacity = '0.4';
+    picked.push(btn.dataset.p); updateOut();
+  });
+  document.getElementById('resetReorder').onclick = () => {
+    picked = [];
+    stage.querySelectorAll('#reorderPool button').forEach(btn => { btn.disabled = false; btn.style.opacity = '1'; });
+    document.getElementById('reorderRes').innerHTML = ''; updateOut();
+  };
+  document.getElementById('checkReorder').onclick = () => {
+    const ok = normText(picked.join('')) === normText(b.reorder.ans);
+    document.getElementById('reorderRes').innerHTML = ok
+      ? `<div class="tag tag-ok">✅ 完全正確！${b.reorder.tip}</div>`
+      : `<div class="tag tag-err">❌ 尚有差異。正確答案：${b.reorder.ans}（${b.reorder.tip}）</div>`;
+  };
+}
+
+function renderDSEStruct(stage) {
+  const t = THEMES.find(x => x.id === appState.theme);
+  stage.innerHTML = `
+    <div class="card">
+      <div class="card-title">🗺️ ${t.label}・結構與情感脈絡圖</div>
+      <svg viewBox="0 0 640 130" style="width:100%;height:auto;">
+        <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent)"/></marker></defs>
+        <rect x="10" y="30" width="175" height="68" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <text x="97" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="var(--accent-dark)">起・情境／設喻</text>
+        <text x="97" y="78" text-anchor="middle" font-size="11" fill="var(--ink-muted)">奠定基調・引入核心</text>
+        <line x1="185" y1="64" x2="225" y2="64" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="232" y="30" width="175" height="68" rx="10" fill="var(--surface-alt)" stroke="var(--accent)"/>
+        <text x="319" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="var(--accent-dark)">承轉・對比／深化</text>
+        <text x="319" y="78" text-anchor="middle" font-size="11" fill="var(--ink-muted)">反襯・層遞・事理交融</text>
+        <line x1="407" y1="64" x2="447" y2="64" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="454" y="30" width="175" height="68" rx="10" fill="var(--accent)" />
+        <text x="541" y="58" text-anchor="middle" font-weight="700" font-size="13" fill="#fff">合・點旨／寄情</text>
+        <text x="541" y="78" text-anchor="middle" font-size="11" fill="#f5eaea">昇華情操・餘韻無窮</text>
+      </svg>
+      <p class="text-muted mt-8">提示：結合右側「📖 原文語譯速查」對照原文段落，溫習效果更佳。</p>
+    </div>`;
+}
+
+function renderDSEQA(stage) {
+  const qs = (SCHOOL_EXAMS[appState.theme] || []).slice(0, 3);
+  stage.innerHTML = qs.map((item, idx) => {
+    const key = `qa_${appState.theme}_${idx}`;
+    const draft = appState.drafts[key] || '';
+    return `<div class="card">
+      <div class="card-title"><span>✍️ 課後思辨練習 #${idx+1}</span><span class="tag">${item[0]}</span></div>
+      <p class="mb-8">${item[1]}</p>
+      <textarea class="textarea-box" data-draft="${key}" placeholder="在此撰寫你的答題草稿（自動儲存）...">${esc(draft)}</textarea>
+      <div class="flex-between mt-8">
+        <span class="text-muted">字數：<b class="wc">${draft.length}</b></span>
+        <button class="btn btn-soft btn-sm" onclick="this.parentElement.nextElementSibling.style.display='block'">揭曉參考答案</button>
+      </div>
+      <div class="ans-box" style="display:none;"><b>參考答案：</b>${item[2]}</div>
+    </div>`;
+  }).join('');
+  bindDrafts(stage);
+}
+
+function renderDSESchool(stage) {
+  const list = SCHOOL_EXAMS[appState.theme] || [];
+  stage.innerHTML = `<div class="mb-8 text-muted">完整收錄本篇校內評估真題共 <b>${list.length}</b> 題（含紅標陷阱與評分準則）：</div>` +
+    list.map((q, i) => {
+      const key = `sch_${appState.theme}_${i}`;
+      const draft = appState.drafts[key] || '';
+      return `<div class="card">
+        <div class="card-title"><span>🏫 真題 #${i+1}</span><span class="tag tag-accent">${q[0]}</span></div>
+        <p class="mb-8">${q[1]}</p>
+        <textarea class="textarea-box" data-draft="${key}" placeholder="輸入作答草稿...">${esc(draft)}</textarea>
+        <div class="flex-between mt-8">
+          <span class="text-muted">字數：<b class="wc">${draft.length}</b></span>
+          <button class="btn btn-soft btn-sm" onclick="this.parentElement.nextElementSibling.style.display='block'">檢視評分準則與陷阱</button>
+        </div>
+        <div class="ans-box" style="display:none;">
+          <div><b>評分準則：</b>${q[2]}</div>
+          ${q[3] ? `<div class="trap-box">⚠️ ${q[3]}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  bindDrafts(stage);
+}
+
+/* ==========================================================================
+   12. 本次核心新增：《📘 DSE 專項題庫》5 大互動題型渲染器 (完整 52 題)
+   ========================================================================== */
+function renderDSESpecial(stage) {
+  const bank = SPECIAL_BANK[appState.theme];
+  if (!bank) { stage.innerHTML = '<div class="card">本篇暫無專項題庫。</div>'; return; }
+  const items = bank.items;
+  const filtered = appState.specialCat === '全部' ? items : items.filter(x => x.cat === appState.specialCat);
+  const doneCount = items.filter(x => appState.doneIds[x.id]).length;
+  const pct = Math.round((doneCount / items.length) * 100);
+
+  stage.innerHTML = `
+    <div class="card">
+      <div class="flex-between mb-8">
+        <div class="flex-gap" id="specCats">
+          ${bank.cats.map(c => `<button class="pill ${appState.specialCat === c ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('')}
+        </div>
+        <span class="tag tag-ok">完成進度：${doneCount} / ${items.length} (${pct}%)</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div id="specList">${filtered.map(q => renderSpecialCard(q)).join('')}</div>`;
+
+  stage.querySelectorAll('#specCats .pill').forEach(b => b.onclick = () => {
+    appState.specialCat = b.dataset.cat; saveApp(); renderDSESpecial(stage);
+  });
+  bindDrafts(stage);
+  bindSpecialEvents(stage);
+}
+
+function renderSpecialCard(q) {
+  const isDone = !!appState.doneIds[q.id];
+  let body = '';
+  if (q.type === 'vocab') body = renderVocabPart(q);
+  else if (q.type === 'trans') body = renderTransPart(q);
+  else if (q.type === 'table') body = renderTablePart(q, q.id);
+  else if (q.type === 'qa') body = renderQAPart(q, q.id);
+  else if (q.type === 'mixed') {
+    body = q.parts.map((p, i) => {
+      const pid = `${q.id}_p${i}`;
+      if (p.type === 'quote') return renderQuotePart(p, pid);
+      if (p.type === 'table') return renderTablePart(p, pid);
+      return renderQAPart(p, pid);
+    }).join('<hr style="border:none;border-top:1px dashed var(--border);margin:14px 0;">');
+  }
+
+  return `<div class="card" id="card_${q.id}">
+    <div class="card-title">
+      <span><span class="tag tag-accent">${q.num}</span> ${esc(q.title)} <span class="tag">${q.marks}分</span></span>
+      <label style="font-size:0.82rem;font-weight:600;cursor:pointer;color:var(--ok);">
+        <input type="checkbox" class="done-chk" data-qid="${q.id}" ${isDone ? 'checked' : ''}> 標記已完成
+      </label>
+    </div>
+    ${body}
+  </div>`;
+}
+
+function renderVocabPart(q) {
+  return q.subs.map((s, i) => {
+    const dk = `${q.id}_v${i}`;
+    return `<div style="padding:8px 0;border-bottom:1px dashed var(--border);">
+      <div class="mb-8">${s.q}（${s.m}分）</div>
+      <div class="flex-gap">
+        <span style="font-weight:700;min-width:48px;">${s.word}：</span>
+        <input type="text" class="input-box" style="max-width:260px;" data-draft="${dk}" value="${esc(appState.drafts[dk]||'')}" placeholder="輸入字詞解釋...">
+        <button class="btn btn-soft btn-sm toggle-ans">核對參考答案</button>
+      </div>
+      <div class="ans-box" style="display:none;"><b>標準釋義：</b>${esc(s.ans)}（${s.m}分）</div>
+    </div>`;
+  }).join('');
+}
+
+function renderTransPart(q) {
+  return q.subs.map((s, i) => {
+    const dk = `${q.id}_t${i}`;
+    return `<div style="padding:8px 0;border-bottom:1px dashed var(--border);">
+      <div class="mb-8"><b>${s.q}</b>（${s.m}分）</div>
+      <textarea class="textarea-box" style="min-height:60px;" data-draft="${dk}" placeholder="輸入白話語譯草稿...">${esc(appState.drafts[dk]||'')}</textarea>
+      <div class="mt-8"><button class="btn btn-soft btn-sm toggle-ans">揭曉分點給分參考語譯</button></div>
+      <div class="ans-box" style="display:none;"><b>參考語譯：</b>${esc(s.ans)}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderQuotePart(p, pid) {
+  return `<div>
+    <div class="mb-8"><b>${p.label}</b></div>
+    <div class="flex-gap">
+      <input type="text" class="input-box quote-in" style="max-width:460px;" data-draft="${pid}" data-ans="${esc(p.ans)}" data-alt="${esc(p.alt||'')}" value="${esc(appState.drafts[pid]||'')}" placeholder="輸入原文句子（系統將自動去標點比對）...">
+      <button class="btn btn-primary btn-sm check-quote">即時比對原文</button>
+    </div>
+    <div class="quote-res mt-8"></div>
+  </div>`;
+}
+
+function renderTablePart(p, pid) {
+  const prompt = p.prompt || p.label || '';
+  let cellIdx = 0;
+  return `<div>
+    ${prompt ? `<div class="mb-8"><b>${prompt}</b></div>` : ''}
+    <div style="overflow-x:auto;">
+      <table class="dse-table">
+        <tr>${p.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr>
+        ${p.rows.map(r => `<tr>${r.map(cell => {
+          if (cell.text) return `<td>${esc(cell.text)}</td>`;
+          const ck = `${pid}_c${cellIdx++}`;
+          return `<td>
+            <div class="mb-8"><span class="tag tag-accent">${cell.blank}</span></div>
+            <textarea class="textarea-box" style="min-height:58px;" data-draft="${ck}" placeholder="填寫答案...">${esc(appState.drafts[ck]||'')}</textarea>
+            <button class="btn btn-soft btn-sm mt-8 toggle-ans">揭曉參考答案</button>
+            <div class="ans-box" style="display:none;">${esc(cell.ans)}</div>
+          </td>`;
+        }).join('')}</tr>`).join('')}
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderQAPart(p, pid) {
+  const prompt = p.prompt || p.label || '';
+  const draft = appState.drafts[pid] || '';
+  const stancesHtml = p.stances ? `
+    <div class="flex-gap mb-8">
+      ${p.stances.map((st, idx) => `<button class="btn btn-sm ${idx===0?'btn-primary':'btn-soft'} stance-btn" data-st="${idx}">${esc(st.name)}</button>`).join('')}
+    </div>
+    <div class="stance-body">${esc(p.stances[0].text)}</div>` :
+    `<div><b>參考答案與給分點（可勾選自評）：</b></div>
+     <div class="mt-8">${(p.points||[]).map(pt => `<label style="display:block;margin-bottom:4px;cursor:pointer;"><input type="checkbox"> ${esc(pt)}</label>`).join('')}</div>`;
+
+  return `<div>
+    ${prompt ? `<div class="mb-8"><b>${prompt}</b></div>` : ''}
+    <textarea class="textarea-box" data-draft="${pid}" placeholder="在此撰寫你的作答草稿（自動儲存）...">${esc(draft)}</textarea>
+    <div class="flex-between mt-8">
+      <span class="text-muted">字數：<b class="wc">${draft.length}</b></span>
+      <button class="btn btn-soft btn-sm toggle-ans">${p.stances ? '揭曉雙立場滿分範文' : '揭曉參考答案與給分點'}</button>
+    </div>
+    <div class="ans-box" style="display:none;" data-stances='${p.stances ? esc(JSON.stringify(p.stances)) : ''}'>${stancesHtml}</div>
+  </div>`;
+}
+
+function bindDrafts(root) {
+  root.querySelectorAll('[data-draft]').forEach(el => {
+    el.oninput = () => {
+      appState.drafts[el.dataset.draft] = el.value;
+      saveApp();
+      const wc = el.parentElement.querySelector('.wc');
+      if (wc) wc.textContent = el.value.length;
+    };
+  });
+}
+
+function bindSpecialEvents(root) {
+  root.querySelectorAll('.done-chk').forEach(chk => chk.onchange = () => {
+    appState.doneIds[chk.dataset.qid] = chk.checked;
+    saveApp();
+    renderDSESpecial(document.getElementById('mainStage'));
+  });
+  root.querySelectorAll('.toggle-ans').forEach(btn => btn.onclick = () => {
+    const box = btn.closest('div').nextElementSibling;
+    if (box && box.classList.contains('ans-box')) {
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+  });
+  root.querySelectorAll('.check-quote').forEach(btn => btn.onclick = () => {
+    const inp = btn.previousElementSibling;
+    const res = btn.parentElement.nextElementSibling;
+    const userN = normText(inp.value);
+    const ansN = normText(inp.dataset.ans);
+    const altN = inp.dataset.alt ? normText(inp.dataset.alt) : '';
+    if (userN && (userN === ansN || (altN && userN === altN))) {
+      res.innerHTML = `<div class="tag tag-ok">✅ 摘錄完全正確！標準原文：${esc(inp.dataset.ans)}</div>`;
+    } else {
+      res.innerHTML = `<div class="tag tag-err">❌ 尚有差異。標準原文：${esc(inp.dataset.ans)}${inp.dataset.alt ? ' ／ ' + esc(inp.dataset.alt) : ''}</div>`;
+    }
+  });
+  root.querySelectorAll('.stance-btn').forEach(btn => btn.onclick = () => {
+    const box = btn.closest('.ans-box');
+    const stances = JSON.parse(box.dataset.stances.replace(/&quot;/g,'"'));
+    const idx = Number(btn.dataset.st);
+    box.querySelectorAll('.stance-btn').forEach((b, i) => {
+      b.classList.toggle('btn-primary', i === idx);
+      b.classList.toggle('btn-soft', i !== idx);
+    });
+    box.querySelector('.stance-body').textContent = stances[idx].text;
+  });
+}
+
+/* ==========================================================================
+   13. 模擬小測與錯題本
+   ========================================================================== */
+function renderDSEMock(stage) {
+  const allSchool = Object.entries(SCHOOL_EXAMS).flatMap(([k, arr]) => arr.map((x, i) => ({ id:`sc_${k}_${i}`, theme:k, src:'校內評估真題', q:x[1], a:x[2] })));
+  const allSpec = ['tang','song','xiaoyao'].flatMap(k => SPECIAL_BANK[k].items.map(x => ({ id:x.id, theme:k, src:'DSE 專項題庫', q:`[${x.num}] ${x.title}`, a:`共 ${x.marks} 分，請於專項題庫核對詳解。` })));
+  stage.innerHTML = `
+    <div class="card">
+      <div class="card-title">⏱️ 模擬抽題練習</div>
+      <div class="flex-gap mb-8">
+        <select class="input-box" id="mockSrc" style="width:auto;">
+          <option value="all">全部題庫（校內 79 ＋ 專項 52）</option>
+          <option value="school">僅校內評估真題</option>
+          <option value="special">僅 DSE 專項題庫</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="drawMockBtn">🎲 隨機抽取 3 題</button>
+      </div>
+      <div id="mockArea" class="text-muted">點擊按鈕開始抽題演練。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📕 個人錯題本（${appState.wrongBook.length} 題）</div>
+      ${appState.wrongBook.length ? appState.wrongBook.map((w, i) => `
+        <div class="note-list-item flex-between">
+          <div><span class="tag">${esc(w.src)}</span> <b>${esc(w.q)}</b><div class="text-muted mt-8">參考：${esc(w.a)}</div></div>
+          <button class="btn btn-sm" data-rm="${i}">移除</button>
+        </div>`).join('') : '<p class="text-muted">目前尚無錯題記錄，抽題時可一鍵加入錯題本。</p>'}
+    </div>`;
+
+  document.getElementById('drawMockBtn').onclick = () => {
+    const src = document.getElementById('mockSrc').value;
+    const pool = src === 'school' ? allSchool : (src === 'special' ? allSpec : [...allSchool, ...allSpec]);
+    const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+    document.getElementById('mockArea').innerHTML = picked.map(p => `
+      <div class="card" style="background:var(--surface-alt);">
+        <div class="flex-between mb-8"><span class="tag tag-accent">${p.src}</span><button class="btn btn-sm add-wb" data-id="${p.id}">＋加入錯題本</button></div>
+        <div class="mb-8"><b>${esc(p.q)}</b></div>
+        <button class="btn btn-soft btn-sm" onclick="this.nextElementSibling.style.display='block'">查看參考答案</button>
+        <div class="ans-box" style="display:none;">${esc(p.a)}</div>
+      </div>`).join('');
+    document.getElementById('mockArea').querySelectorAll('.add-wb').forEach(b => b.onclick = () => {
+      const item = picked.find(x => x.id === b.dataset.id);
+      if (item && !appState.wrongBook.some(x => x.id === item.id)) {
+        appState.wrongBook.push(item); saveApp(); showToast('已加入錯題本'); renderDSEMock(stage);
+      }
+    });
+  };
+  stage.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+    appState.wrongBook.splice(Number(b.dataset.rm), 1); saveApp(); renderDSEMock(stage);
+  });
+}
+
+/* ==========================================================================
+   14. 右側 13 篇原文、注釋與語譯速查抽屜
+   ========================================================================== */
+const TEXT_KEYS = Object.keys(TEXT_DB);
+let drawerTextKey = 'shanju';
+
+function openDrawer() {
+  const curTheme = THEMES.find(t => t.id === appState.theme);
+  if (curTheme && curTheme.texts.length) drawerTextKey = curTheme.texts[0];
+  document.getElementById('drawerBackdrop').classList.add('open');
+  document.getElementById('textDrawer').classList.add('open');
+  renderDrawer();
+}
+function closeDrawer() {
+  document.getElementById('drawerBackdrop').classList.remove('open');
+  document.getElementById('textDrawer').classList.remove('open');
+}
+
+function renderDrawer() {
+  const pills = document.getElementById('drawerPills');
+  pills.innerHTML = TEXT_KEYS.map(k => `<button class="pill ${k===drawerTextKey?'active':''}" style="padding:4px 9px;font-size:0.78rem;" data-tk="${k}">${TEXT_DB[k].title.split('（')[0]}</button>`).join('');
+  pills.querySelectorAll('.pill').forEach(b => b.onclick = () => { drawerTextKey = b.dataset.tk; renderDrawer(); });
+
+  const t = TEXT_DB[drawerTextKey];
+  const circled = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚㉛㉜㉝㉞㉟㊱㊲㊳㊴㊵㊶㊷㊸㊹㊺㊻㊼㊽㊾㊿';
+  const htmlBody = esc(t.body).replace(/[①-㊿]/g, ch => {
+    const idx = circled.indexOf(ch);
+    return idx >= 0 ? `<span class="note-sup" data-nidx="${idx}">${idx+1}</span>` : ch;
+  });
+
+  document.getElementById('drawerBody').innerHTML = `
+    <div class="note-tip" id="noteTip"><span id="noteTipTxt"></span><button class="btn btn-sm" style="background:#fff;color:#000;" onclick="document.getElementById('noteTip').classList.remove('show')">✕</button></div>
+    <div class="flex-between mb-8">
+      <h3 style="font-family:var(--font-serif);color:var(--accent-dark);">${esc(t.title)}</h3>
+      <button class="btn btn-soft btn-sm" id="toggleTransBtn">📖 展開／收合教師版白話語譯</button>
+    </div>
+    <div class="orig-text">${htmlBody}</div>
+    <div class="ans-box" id="transBox" style="display:none;margin:12px 0;"><b>【教師版白話語譯】</b><div class="mt-8" style="white-space:pre-wrap;">${esc(t.trans)}</div></div>
+    <div class="card mt-12">
+      <div class="card-title">📌 本篇完整編號注釋與粵音（共 ${t.notes.length} 條）</div>
+      <div>${t.notes.map((n, i) => `
+        <div class="note-list-item" id="dnote_${i}">
+          <span class="tag tag-accent">${i+1}</span> <b>${esc(n[0])}</b><span class="yue">${esc(n[1])}</span>：${n[2]}
+        </div>`).join('')}
+      </div>
+    </div>`;
+
+  document.getElementById('toggleTransBtn').onclick = () => {
+    const box = document.getElementById('transBox');
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  };
+  document.getElementById('drawerBody').querySelectorAll('.note-sup').forEach(sup => sup.onclick = () => {
+    const idx = Number(sup.dataset.nidx);
+    const n = t.notes[idx];
+    if (!n) return;
+    document.getElementById('noteTipTxt').innerHTML = `<b>[${idx+1}] ${esc(n[0])}</b> (${esc(n[1])})：${n[2]}`;
+    document.getElementById('noteTip').classList.add('show');
+    document.getElementById('drawerBody').querySelectorAll('.note-list-item').forEach(el => el.classList.remove('highlight'));
+    const target = document.getElementById(`dnote_${idx}`);
+    if (target) { target.classList.add('highlight'); target.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+  });
+}
+
+/* ==========================================================================
+   15. 全域事件與鍵盤快捷鍵初始化
+   ========================================================================== */
+window.onload = function () {
+  document.getElementById('modeFSRS').onclick = () => { appState.mode = 'fsrs'; saveApp(); renderSubtabs(); renderStage(); };
+  document.getElementById('modeDSE').onclick = () => { appState.mode = 'dse'; saveApp(); renderSubtabs(); renderStage(); };
+  document.getElementById('openDrawerBtn').onclick = openDrawer;
+  document.getElementById('closeDrawerBtn').onclick = closeDrawer;
+  document.getElementById('drawerBackdrop').onclick = closeDrawer;
+
+  document.addEventListener('keydown', e => {
+    if (appState.mode !== 'fsrs' || appState.fsrsTab !== 'review') return;
+    if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.code === 'Space') {
+      e.preventDefault();
+      isFlipped = !isFlipped;
+      const c = document.getElementById('fcCard');
+      if (c) c.classList.toggle('flipped', isFlipped);
+    } else if (['1','2','3','4'].includes(e.key)) {
+      rateCurrentCard(Number(e.key));
+    } else if (e.key.toLowerCase() === 'z') {
+      const btn = document.getElementById('undoBtn');
+      if (btn) btn.click();
+    }
+  });
+
+  applyTheme(appState.theme || 'tang');
+};
+</script>
+</body>
+</html>
